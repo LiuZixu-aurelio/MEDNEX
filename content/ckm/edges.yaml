@@ -137,3 +137,129 @@
 - { from: "serum-uric-acid", to: "gout", relation: "marker_of", strength: 3, note: "血尿酸是诊断高尿酸血症与评估治疗目标的核心指标", evidence: "中国高尿酸血症与痛风诊疗指南-2019" }
 - { from: "urate-lowering", to: "gout", relation: "treats", strength: 3, note: "将血尿酸控制在目标值，减少急性发作并溶解晶体", evidence: "中国高尿酸血症与痛风诊疗指南-2019" }
 - { from: "urate-lowering", to: "ckd", relation: "treats", strength: 1, note: "长期降尿酸可能减缓肾功能下降，证据仍在积累", evidence: "中国高尿酸血症与痛风诊疗指南-2019" }
+
+# 新病种：MASH / 糖尿病微血管并发症
+- { from: "masld", to: "mash", relation: "worsens", strength: 3, note: "脂肪肝持续炎症可进展为脂肪性肝炎", evidence: "中国肥胖症诊疗指南-2024" }
+- { from: "mash", to: "ascvd", relation: "worsens", strength: 2, evidence: "AHA-2023-CKM-Advisory" }
+- { from: "weight-management", to: "mash", relation: "treats", strength: 2, note: "减重可改善肝脂肪与炎症", evidence: "中国肥胖症诊疗指南-2024" }
+- { from: "glp1-ra", to: "mash", relation: "treats", strength: 2, evidence: "AHA-2023-CKM-Advisory" }
+- { from: "type-2-diabetes", to: "diabetic-retinopathy", relation: "causes", strength: 3, evidence: "ADA-SOC-2025" }
+- { from: "hypertension", to: "diabetic-retinopathy", relation: "worsens", strength: 2 }
+- { from: "rasi", to: "diabetic-retinopathy", relation: "treats", strength: 2, note: "控制血压延缓微血管并发症", evidence: "ADA-SOC-2025" }
+- { from: "type-2-diabetes", to: "diabetic-neuropathy", relation: "causes", strength: 3, evidence: "ADA-SOC-2025" }
+- { from: "biguanide", to: "diabetic-neuropathy", relation: "treats", strength: 1, note: "血糖控制是基础治疗", evidence: "中国2型糖尿病防治指南-2024" }
+- { from: "glp1-ra", to: "diabetic-neuropathy", relation: "treats", strength: 1, evidence: "ADA-SOC-2025" }
+
+# 新机制：内皮功能障碍 / 氧化应激
+- { from: "hypertension", to: "endothelial-dysfunction", relation: "causes", strength: 3 }
+- { from: "dyslipidemia", to: "endothelial-dysfunction", relation: "causes", strength: 3 }
+- { from: "chronic-inflammation", to: "endothelial-dysfunction", relation: "worsens", strength: 3 }
+- { from: "endothelial-dysfunction", to: "ascvd", relation: "causes", strength: 3, evidence: "AHA-2023-CKM-Advisory" }
+- { from: "oxidative-stress", to: "endothelial-dysfunction", relation: "worsens", strength: 2 }
+- { from: "chronic-inflammation", to: "oxidative-stress", relation: "worsens", strength: 2 }
+- { from: "insulin-resistance", to: "oxidative-stress", relation: "worsens", strength: 2 }
+- { from: "obesity", to: "oxidative-stress", relation: "worsens", strength: 2 }
+- { from: "oxidative-stress", to: "ckd", relation: "worsens", strength: 2 }
+
+# 新指标
+- { from: "fasting-glucose", to: "prediabetes", relation: "marker_of", strength: 3 }
+- { from: "fasting-glucose", to: "type-2-diabetes", relation: "marker_of", strength: 3 }
+- { from: "postprandial-glucose", to: "type-2-diabetes", relation: "marker_of", strength: 2 }
+- { from: "postprandial-glucose", to: "prediabetes", relation: "marker_of", strength: 2 }
+- { from: "triglycerides", to: "dyslipidemia", relation: "marker_of", strength: 3 }
+- { from: "triglycerides", to: "metabolic-syndrome", relation: "marker_of", strength: 3 }
+- { from: "hdl-cholesterol", to: "dyslipidemia", relation: "marker_of", strength: 2 }
+- { from: "hdl-cholesterol", to: "metabolic-syndrome", relation: "marker_of", strength: 3 }
+- { from: "serum-potassium", to: "ckd", relation: "marker_of", strength: 3 }
+- { from: "serum-potassium", to: "heart-failure", relation: "marker_of", strength: 2 }
+- { from: "hemoglobin", to: "ckd", relation: "marker_of", strength: 2 }
+- { from: "hemoglobin", to: "heart-failure", relation: "marker_of", strength: 2 }
+- { from: "ejection-fraction", to: "heart-failure", relation: "marker_of", strength: 3 }
+- { from: "fev1", to: "copd", relation: "marker_of", strength: 3 }
+
+# 新药物 treats
+- { from: "sulfonylurea", to: "type-2-diabetes", relation: "treats", strength: 3 }
+- { from: "glinide", to: "type-2-diabetes", relation: "treats", strength: 2 }
+- { from: "dpp4i", to: "type-2-diabetes", relation: "treats", strength: 2 }
+- { from: "tzd", to: "type-2-diabetes", relation: "treats", strength: 2 }
+- { from: "tzd", to: "prediabetes", relation: "treats", strength: 2, note: "改善胰岛素敏感性，可能延缓进展" }
+- { from: "insulin", to: "type-2-diabetes", relation: "treats", strength: 3 }
+- { from: "ezetimibe", to: "dyslipidemia", relation: "treats", strength: 2 }
+- { from: "ezetimibe", to: "ascvd", relation: "treats", strength: 2, note: "他汀基础上进一步降低 LDL-C" }
+- { from: "pcsk9i", to: "dyslipidemia", relation: "treats", strength: 3 }
+- { from: "pcsk9i", to: "ascvd", relation: "treats", strength: 3 }
+- { from: "ccb", to: "hypertension", relation: "treats", strength: 3 }
+- { from: "beta-blocker", to: "heart-failure", relation: "treats", strength: 3, note: "HFrEF 基石治疗" }
+- { from: "beta-blocker", to: "hypertension", relation: "treats", strength: 2 }
+- { from: "beta-blocker", to: "atrial-fibrillation", relation: "treats", strength: 2, note: "心率控制" }
+- { from: "diuretic", to: "heart-failure", relation: "treats", strength: 3 }
+- { from: "diuretic", to: "volume-overload", relation: "treats", strength: 3 }
+- { from: "diuretic", to: "hypertension", relation: "treats", strength: 2 }
+- { from: "steroidal-mra", to: "heart-failure", relation: "treats", strength: 3 }
+- { from: "steroidal-mra", to: "ckd", relation: "treats", strength: 1, note: "需监测血钾" }
+- { from: "antiplatelet", to: "ascvd", relation: "treats", strength: 3, note: "二级预防" }
+- { from: "anticoagulant", to: "atrial-fibrillation", relation: "treats", strength: 3, note: "降低房颤相关卒中风险" }
+- { from: "bronchodilator", to: "copd", relation: "treats", strength: 3 }
+- { from: "ics", to: "copd", relation: "treats", strength: 2, note: "用于频繁急性加重且嗜酸粒细胞偏高者" }
+- { from: "pde5i", to: "pulmonary-hypertension", relation: "treats", strength: 3 }
+- { from: "era", to: "pulmonary-hypertension", relation: "treats", strength: 3 }
+- { from: "prostaglandin", to: "pulmonary-hypertension", relation: "treats", strength: 3 }
+- { from: "acute-gout-treatment", to: "gout", relation: "treats", strength: 3, note: "控制急性发作" }
+
+# ── 外周动脉疾病 / 糖尿病足 ─────────────────────────────────
+- { from: "type-2-diabetes", to: "peripheral-artery-disease", relation: "causes", strength: 2, note: "糖尿病加速下肢动脉粥样硬化", evidence: "中国2型糖尿病防治指南-2024" }
+- { from: "hypertension", to: "peripheral-artery-disease", relation: "causes", strength: 2, note: "高血压促进外周动脉硬化" }
+- { from: "dyslipidemia", to: "peripheral-artery-disease", relation: "causes", strength: 2, note: "LDL-C 促进下肢斑块形成", evidence: "中国血脂管理指南-2023" }
+- { from: "peripheral-artery-disease", to: "diabetic-foot", relation: "causes", strength: 2, note: "下肢缺血影响足部溃疡愈合", evidence: "中国2型糖尿病防治指南-2024" }
+- { from: "diabetic-neuropathy", to: "diabetic-foot", relation: "causes", strength: 3, note: "感觉丧失使足部易受损伤", evidence: "中国2型糖尿病防治指南-2024" }
+- { from: "type-2-diabetes", to: "diabetic-foot", relation: "causes", strength: 2, note: "高血糖损伤神经与血管", evidence: "中国2型糖尿病防治指南-2024" }
+- { from: "antiplatelet", to: "peripheral-artery-disease", relation: "treats", strength: 2, note: "降低缺血事件风险" }
+- { from: "statin", to: "peripheral-artery-disease", relation: "treats", strength: 2, note: "延缓动脉粥样硬化进展", evidence: "中国血脂管理指南-2023" }
+- { from: "abi", to: "peripheral-artery-disease", relation: "marker_of", strength: 3, note: "ABI ≤0.90 提示 PAD", evidence: "中国血脂管理指南-2023" }
+
+# ── 高钾血症 ─────────────────────────────────────────────────
+- { from: "ckd", to: "hyperkalemia", relation: "causes", strength: 3, note: "排钾能力下降", evidence: "KDIGO-2024-CKD" }
+- { from: "rasi", to: "hyperkalemia", relation: "causes", strength: 2, note: "RAS 抑制剂可升高血钾", evidence: "KDIGO-2024-CKD" }
+- { from: "steroidal-mra", to: "hyperkalemia", relation: "worsens", strength: 2, note: "MRA 保钾，需监测血钾", evidence: "KDIGO-2024-CKD" }
+- { from: "heart-failure", to: "hyperkalemia", relation: "worsens", strength: 1, note: "心衰合并肾功能不全时更易高钾" }
+- { from: "serum-potassium", to: "hyperkalemia", relation: "marker_of", strength: 3, note: "血钾是诊断与监测核心", evidence: "KDIGO-2024-CKD" }
+- { from: "potassium-binder", to: "hyperkalemia", relation: "treats", strength: 3, note: "肠道结合钾降低血钾", evidence: "KDIGO-2024-CKD" }
+
+# ── 肾性贫血 ─────────────────────────────────────────────────
+- { from: "ckd", to: "renal-anemia", relation: "causes", strength: 3, note: "促红素减少与铁利用障碍", evidence: "KDIGO-2024-CKD" }
+- { from: "renal-anemia", to: "heart-failure", relation: "worsens", strength: 2, note: "贫血加重心脏负荷", evidence: "AHA-ACC-HF-2022" }
+- { from: "hemoglobin", to: "renal-anemia", relation: "marker_of", strength: 3, note: "血红蛋白反映贫血程度", evidence: "KDIGO-2024-CKD" }
+- { from: "esa", to: "renal-anemia", relation: "treats", strength: 3, note: "纠正贫血", evidence: "KDIGO-2024-CKD" }
+
+# ── 痛风性肾病 / CKD-MBD ─────────────────────────────────────
+- { from: "gout", to: "gouty-nephropathy", relation: "causes", strength: 2, note: "尿酸盐结晶沉积损伤肾间质", evidence: "中国高尿酸血症与痛风诊疗指南-2019" }
+- { from: "gouty-nephropathy", to: "ckd", relation: "worsens", strength: 3, note: "间质纤维化进展为 CKD", evidence: "KDIGO-2024-CKD" }
+- { from: "serum-uric-acid", to: "gouty-nephropathy", relation: "marker_of", strength: 2, note: "血尿酸与肾脏尿酸负荷相关", evidence: "中国高尿酸血症与痛风诊疗指南-2019" }
+- { from: "urate-lowering", to: "gouty-nephropathy", relation: "treats", strength: 2, note: "降尿酸可能延缓肾病进展", evidence: "中国高尿酸血症与痛风诊疗指南-2019" }
+- { from: "ckd", to: "ckd-mbd", relation: "causes", strength: 3, note: "钙磷代谢与 PTH 紊乱", evidence: "KDIGO-2024-CKD" }
+- { from: "ckd-mbd", to: "vascular-calcification", relation: "causes", strength: 2, note: "钙磷沉积促进血管钙化", evidence: "KDIGO-2024-CKD" }
+
+# ── 肌少症 ───────────────────────────────────────────────────
+- { from: "insulin-resistance", to: "sarcopenia", relation: "causes", strength: 2, note: "胰岛素抵抗加速肌肉分解" }
+- { from: "type-2-diabetes", to: "sarcopenia", relation: "worsens", strength: 2, note: "高血糖与炎症导致肌力下降" }
+- { from: "obesity", to: "sarcopenia", relation: "coexists", strength: 2, note: "肥胖合并肌少症称肌少性肥胖" }
+
+# ── 机制补充 ─────────────────────────────────────────────────
+- { from: "insulin-resistance", to: "hyperinsulinemia", relation: "causes", strength: 3, note: "胰岛素抵抗导致代偿性高胰岛素血症" }
+- { from: "hyperinsulinemia", to: "hypertension", relation: "causes", strength: 2, note: "钠潴留与交感激活升高血压" }
+- { from: "hyperinsulinemia", to: "endothelial-dysfunction", relation: "worsens", strength: 2, note: "高胰岛素损害内皮功能" }
+- { from: "chronic-inflammation", to: "myocardial-fibrosis", relation: "causes", strength: 2, note: "炎症因子促进成纤维细胞活化" }
+- { from: "myocardial-fibrosis", to: "heart-failure", relation: "causes", strength: 3, note: "心室僵硬与舒张功能不全", evidence: "AHA-ACC-HF-2022" }
+- { from: "myocardial-fibrosis", to: "atrial-fibrillation", relation: "causes", strength: 2, note: "心房纤维化形成心律失常基质" }
+- { from: "hypoxemia", to: "pulmonary-vascular-remodeling", relation: "causes", strength: 3, note: "慢性低氧驱动肺血管重构" }
+- { from: "pulmonary-vascular-remodeling", to: "pulmonary-hypertension", relation: "causes", strength: 3, note: "肺血管阻力升高" }
+- { from: "oxidative-stress", to: "endothelial-dysfunction", relation: "worsens", strength: 3, note: "氧化应激降低一氧化氮利用度" }
+- { from: "endothelial-dysfunction", to: "ascvd", relation: "causes", strength: 3, note: "内皮损伤启动动脉粥样硬化" }
+- { from: "hypertension", to: "endothelial-dysfunction", relation: "causes", strength: 2, note: "机械应力损伤内皮" }
+- { from: "oxidative-stress", to: "chronic-inflammation", relation: "worsens", strength: 2, note: "氧化应激放大炎症反应" }
+
+# ── 指标补充 ─────────────────────────────────────────────────
+- { from: "serum-creatinine", to: "ckd", relation: "marker_of", strength: 2, note: "用于估算 eGFR", evidence: "KDIGO-2024-CKD" }
+- { from: "fasting-insulin", to: "insulin-resistance", relation: "marker_of", strength: 3, note: "可计算 HOMA-IR" }
+- { from: "six-minute-walk", to: "heart-failure", relation: "marker_of", strength: 2, note: "反映运动耐量", evidence: "AHA-ACC-HF-2022" }
+- { from: "six-minute-walk", to: "pulmonary-hypertension", relation: "marker_of", strength: 2, note: "评估肺高压功能状态" }

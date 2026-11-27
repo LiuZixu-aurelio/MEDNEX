@@ -30,6 +30,7 @@
   --organ-lung: #2e9bd6;
   --organ-metabolic: #f5a524;
   --organ-vascular: #12a594;
+  --organ-oncology: #d6336c;
 }
 
 * {
@@ -185,6 +186,9 @@ a {
 }
 .organ-vascular {
   --organ: var(--organ-vascular);
+}
+.organ-oncology {
+  --organ: var(--organ-oncology);
 }
 
 .organ-dot {

@@ -8,6 +8,7 @@ export const ORGAN_LABEL: Record<Organ, string> = {
   lung: "肺",
   metabolic: "代谢",
   vascular: "血管",
+  oncology: "肿瘤",
 };
 
 export const ORGAN_COLOR: Record<Organ, string> = {
@@ -16,6 +17,7 @@ export const ORGAN_COLOR: Record<Organ, string> = {
   lung: "var(--organ-lung)",
   metabolic: "var(--organ-metabolic)",
   vascular: "var(--organ-vascular)",
+  oncology: "var(--organ-oncology)",
 };
 
 export const TYPE_LABEL: Record<ConceptType, string> = {

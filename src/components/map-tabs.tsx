@@ -17,7 +17,7 @@ export function OrganMapTabs({
   grouped: Record<Organ, Concept[]>;
   drugCount: Record<string, number>;
 }) {
-  const ORGAN_ORDER: Organ[] = ["heart", "kidney", "lung", "metabolic", "vascular"];
+  const ORGAN_ORDER: Organ[] = ["heart", "kidney", "lung", "metabolic", "vascular", "oncology"];
   const [activeOrgan, setActiveOrgan] = useState<Organ>(ORGAN_ORDER[0]);
 
   const list = grouped[activeOrgan] ?? [];

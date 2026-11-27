@@ -46,6 +46,7 @@ export function diseasesByOrgan(): Record<Organ, Concept[]> {
     lung: [],
     metabolic: [],
     vascular: [],
+    oncology: [],
   };
   for (const d of diseases) {
     for (const o of d.organs) result[o].push(d);
@@ -83,11 +84,11 @@ export function drugOrganMatrix(): {
 } {
   const drugs = byType("drug");
   const map = conceptMap();
-  const organs: Organ[] = ["heart", "kidney", "lung", "metabolic", "vascular"];
+  const organs: Organ[] = ["heart", "kidney", "lung", "metabolic", "vascular", "oncology"];
   const cells: Record<string, Record<Organ, number>> = {};
 
   for (const drug of drugs) {
-    cells[drug.id] = { heart: 0, kidney: 0, lung: 0, metabolic: 0, vascular: 0 };
+    cells[drug.id] = { heart: 0, kidney: 0, lung: 0, metabolic: 0, vascular: 0, oncology: 0 };
   }
 
   for (const e of getEdges()) {

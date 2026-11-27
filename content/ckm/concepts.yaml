@@ -615,13 +615,740 @@
   sources: ["中国高尿酸血症与痛风诊疗指南-2019"]
   updatedAt: "2026-11-27"
 
+- id: "mash"
+  type: "disease"
+  name: "代谢相关脂肪性肝炎"
+  abbr: "MASH"
+  plain: "脂肪肝进一步“发炎”，肝细胞受损，可能进展为肝纤维化甚至肝硬化。它常和肥胖、糖尿病一起出现。"
+  advanced: "MASLD 的进展型，以肝细胞气球样变、小叶炎症为特征，可伴纤维化；与胰岛素抵抗、内脏脂肪和慢性炎症密切相关。"
+  pro: "需结合肝功能、影像与无创纤维化评分评估；控制体重、改善代谢是核心治疗。"
+  organs: ["metabolic"]
+  stages: [2, 3]
+  sources: ["AHA-2023-CKM-Advisory", "中国肥胖症诊疗指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "diabetic-retinopathy"
+  type: "disease"
+  name: "糖尿病视网膜病变"
+  abbr: "DR"
+  plain: "长期高血糖损伤眼底小血管，早期可能没感觉，严重时会视力下降甚至失明。"
+  advanced: "糖尿病微血管并发症，分为非增殖期与增殖期；高血糖、高血压和肾病常共同加速视网膜微血管损伤。"
+  pro: "确诊糖尿病后应定期眼底筛查；控制血糖、血压与血脂可延缓进展。"
+  organs: ["metabolic"]
+  stages: [3, "4a"]
+  sources: ["ADA-SOC-2025", "中国2型糖尿病防治指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "diabetic-neuropathy"
+  type: "disease"
+  name: "糖尿病神经病变"
+  abbr: "DPN"
+  plain: "高血糖损伤神经，常见手脚麻木、刺痛、烧灼感，严重时感觉减退、容易受伤。"
+  advanced: "以远端对称性多发性神经病变最常见，与高血糖、微血管病变和氧化应激相关；可增加足溃疡风险。"
+  pro: "控制血糖是基础；需定期足部检查，警惕无痛性溃疡。"
+  organs: ["metabolic"]
+  stages: [3, "4a"]
+  sources: ["ADA-SOC-2025", "中国2型糖尿病防治指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "endothelial-dysfunction"
+  type: "mechanism"
+  name: "内皮功能障碍"
+  plain: "血管内壁的“保护层”失灵，血管更容易收缩、发炎和长斑块。"
+  advanced: "内皮一氧化氮生物利用度下降、黏附分子表达增加，是高血压、血脂异常、糖尿病共同导致动脉粥样硬化的关键环节。"
+  organs: ["vascular"]
+  stages: [1, 2, 3]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "oxidative-stress"
+  type: "mechanism"
+  name: "氧化应激"
+  plain: "体内“自由基”过多，攻击细胞和血管，加速老化和损伤。"
+  advanced: "活性氧生成超过抗氧化能力，损伤内皮、促进炎症与纤维化，参与心肾代谢多器官损害。"
+  organs: ["metabolic", "vascular"]
+  stages: [1, 2, 3]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "fasting-glucose"
+  type: "marker"
+  name: "空腹血糖"
+  abbr: "FPG"
+  plain: "空腹时血液里的葡萄糖浓度，是发现糖尿病前期和糖尿病的基础指标。"
+  advanced: "空腹 8 小时以上测得的血糖；FPG ≥ 7.0 mmol/L 提示糖尿病，6.1–6.9 mmol/L 提示空腹血糖受损。"
+  pro: "受进食、应激和药物影响，需结合 HbA1c 与餐后血糖综合判断。"
+  organs: ["metabolic"]
+  stages: [1, 2, 3]
+  sources: ["ADA-SOC-2025", "中国2型糖尿病防治指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "postprandial-glucose"
+  type: "marker"
+  name: "餐后血糖"
+  abbr: "PPG"
+  plain: "吃饭后血糖升到多高，能反映身体处理这顿饭的能力。"
+  advanced: "餐后 2 小时血糖，反映胰岛 β 细胞储备与外周组织对葡萄糖的处理；与心血管风险相关。"
+  pro: "α-糖苷酶抑制剂等主要针对餐后血糖，监测时需与进餐时间对应。"
+  organs: ["metabolic"]
+  stages: [1, 2, 3]
+  sources: ["ADA-SOC-2025", "中国2型糖尿病防治指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "triglycerides"
+  type: "marker"
+  name: "甘油三酯"
+  abbr: "TG"
+  plain: "血里的一种脂肪，偏高常见于吃得多、喝酒多、血糖控制差的人。"
+  advanced: "富含甘油三酯的脂蛋白升高与胰岛素抵抗、代谢综合征和动脉粥样硬化风险相关。"
+  pro: "受近期饮食与饮酒影响大，建议空腹复查；极高值需警惕胰腺炎。"
+  organs: ["metabolic", "vascular"]
+  stages: [1, 2, 3]
+  sources: ["中国血脂管理指南-2023"]
+  updatedAt: "2026-11-27"
+
+- id: "hdl-cholesterol"
+  type: "marker"
+  name: "高密度脂蛋白胆固醇"
+  abbr: "HDL-C"
+  plain: "俗称“好胆固醇”，帮忙把多余胆固醇运回肝脏处理，偏低提示代谢风险。"
+  advanced: "HDL-C 偏低是代谢综合征的组分之一，与胰岛素抵抗和心血管风险相关。"
+  organs: ["metabolic", "vascular"]
+  stages: [1, 2, 3]
+  sources: ["中国血脂管理指南-2023"]
+  updatedAt: "2026-11-27"
+
+- id: "serum-potassium"
+  type: "marker"
+  name: "血钾"
+  plain: "血液里的钾离子浓度，过高过低都会影响心跳，肾功能不好时尤其要盯紧。"
+  advanced: "CKD、RAS 抑制剂与 MRA 使用中需监测血钾；高钾血症可致心律失常。"
+  pro: "使用 RAS 抑制剂、MRA 或肾功能不全者应定期复查。"
+  organs: ["kidney", "heart"]
+  stages: [2, 3, "4a"]
+  sources: ["KDIGO-2024-CKD"]
+  updatedAt: "2026-11-27"
+
+- id: "hemoglobin"
+  type: "marker"
+  name: "血红蛋白"
+  abbr: "Hb"
+  plain: "血液携带氧气的蛋白，偏低就是贫血，CKD 和心衰患者常见。"
+  advanced: "CKD 因促红细胞生成素减少易贫血；贫血会加重心衰与乏力。"
+  organs: ["kidney", "heart"]
+  stages: [3, "4a", "4b"]
+  sources: ["KDIGO-2024-CKD", "AHA-ACC-HF-2022"]
+  updatedAt: "2026-11-27"
+
+- id: "ejection-fraction"
+  type: "marker"
+  name: "射血分数"
+  abbr: "LVEF"
+  plain: "心脏每次收缩泵出血液的比例，用来区分心衰类型。"
+  advanced: "左心室射血分数用于区分 HFrEF（≤40%）、HFmrEF（41–49%）与 HFpEF（≥50%）。"
+  organs: ["heart"]
+  stages: [3, "4a", "4b"]
+  sources: ["AHA-ACC-HF-2022"]
+  updatedAt: "2026-11-27"
+
+- id: "fev1"
+  type: "marker"
+  name: "第一秒用力呼气容积"
+  abbr: "FEV1"
+  plain: "用力吹气第一秒能吹出多少，是判断慢阻肺严重程度的关键指标。"
+  advanced: "FEV1 与 FVC 比值用于诊断气流受限，FEV1 占预计值百分比用于 GOLD 分级。"
+  organs: ["lung"]
+  stages: [2, 3, "4a"]
+  sources: ["GOLD-2024-COPD"]
+  updatedAt: "2026-11-27"
+
+- id: "sulfonylurea"
+  type: "drug"
+  name: "磺脲类"
+  abbr: "SU"
+  members: ["格列美脲", "格列齐特", "格列吡嗪"]
+  memberNotes:
+    "格列美脲": "长效，每日一次，需关注低血糖"
+    "格列齐特": "缓释制剂可减少血糖波动"
+    "格列吡嗪": "起效较快，注意餐后低血糖"
+  plain: "刺激胰腺多分泌胰岛素来降糖，价格便宜、起效快，但可能低血糖和增重。"
+  advanced: "作用于 β 细胞磺脲类受体，促胰岛素分泌；适用于胰岛功能尚存的 2 型糖尿病。"
+  pro: "老年人、肾功能不全者低血糖风险高，需谨慎滴定。"
+  actions:
+    - "刺激胰岛 β 细胞分泌胰岛素"
+    - "降低空腹与餐后血糖"
+  organs: ["metabolic"]
+  stages: [2, 3]
+  sources: ["ADA-SOC-2025", "中国2型糖尿病防治指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "glinide"
+  type: "drug"
+  name: "格列奈类"
+  abbr: "Glinide"
+  members: ["瑞格列奈", "那格列奈"]
+  memberNotes:
+    "瑞格列奈": "餐前服用，主要控制餐后血糖"
+    "那格列奈": "起效快、作用短，灵活性较高"
+  plain: "餐前吃、专门压餐后血糖的促胰岛素分泌药，起效快、作用时间短。"
+  advanced: "作用于 β 细胞上的非磺脲类结合位点，促胰岛素第一时相分泌，低血糖风险较磺脲类低。"
+  pro: "需与进餐配合，不进食时不服药，以减少低血糖。"
+  actions:
+    - "餐时促胰岛素分泌"
+    - "降低餐后血糖"
+  organs: ["metabolic"]
+  stages: [2, 3]
+  sources: ["ADA-SOC-2025", "中国2型糖尿病防治指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "dpp4i"
+  type: "drug"
+  name: "DPP-4 抑制剂"
+  abbr: "DPP-4i"
+  members: ["西格列汀", "沙格列汀", "利格列汀"]
+  memberNotes:
+    "西格列汀": "每日一次，体重中性"
+    "沙格列汀": "需注意心衰风险，心衰患者慎用"
+    "利格列汀": "肾功能不全时通常无需调整剂量"
+  plain: "让身体自身的肠促胰素多停留一会儿，温和降糖，低血糖风险小、不影响体重。"
+  advanced: "抑制二肽基肽酶-4，减少 GLP-1 与 GIP 降解，葡萄糖依赖性促胰岛素分泌。"
+  pro: "总体温和；沙格列汀在心力衰竭患者中需谨慎。"
+  actions:
+    - "抑制 DPP-4，升高内源性 GLP-1/GIP"
+    - "葡萄糖依赖性促胰岛素分泌"
+  organs: ["metabolic"]
+  stages: [2, 3]
+  sources: ["ADA-SOC-2025", "中国2型糖尿病防治指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "tzd"
+  type: "drug"
+  name: "噻唑烷二酮类"
+  abbr: "TZD"
+  members: ["吡格列酮"]
+  memberNotes:
+    "吡格列酮": "改善胰岛素敏感性，但可能水肿、增重，心衰患者禁用"
+  plain: "让身体对胰岛素更敏感，适合胰岛素抵抗明显的人，但可能水肿、增重。"
+  advanced: "激活 PPAR-γ，改善脂肪组织与骨骼肌胰岛素敏感性；可延缓糖尿病前期进展。"
+  pro: "心力衰竭、水肿或骨折高风险者慎用。"
+  actions:
+    - "激活 PPAR-γ，改善胰岛素敏感性"
+    - "降低血糖并可能延缓糖尿病前期进展"
+  organs: ["metabolic"]
+  stages: [1, 2, 3]
+  sources: ["ADA-SOC-2025", "中国2型糖尿病防治指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "insulin"
+  type: "drug"
+  name: "胰岛素"
+  abbr: "Insulin"
+  members: ["甘精胰岛素", "门冬胰岛素", "德谷胰岛素"]
+  memberNotes:
+    "甘精胰岛素": "基础胰岛素，平稳覆盖空腹血糖"
+    "门冬胰岛素": "速效，控制餐后血糖"
+    "德谷胰岛素": "超长效基础胰岛素，低血糖风险较低"
+  plain: "直接补充身体缺少的胰岛素，降糖最强，血糖很高或口服药不够时需要。"
+  advanced: "按作用时长分为速效、短效、中效、长效与预混；用于口服药控制不佳或明显高血糖的 2 型糖尿病。"
+  pro: "需监测血糖、防范低血糖；注射技术与保存方式影响效果。"
+  actions:
+    - "直接补充外源性胰岛素"
+    - "降低空腹与餐后血糖"
+  organs: ["metabolic"]
+  stages: [2, 3, "4a"]
+  sources: ["ADA-SOC-2025", "中国2型糖尿病防治指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "ezetimibe"
+  type: "drug"
+  name: "依折麦布"
+  abbr: "Ezetimibe"
+  members: ["依折麦布"]
+  memberNotes:
+    "依折麦布": "抑制肠道胆固醇吸收，常与他汀联用"
+  plain: "减少肠道吸收胆固醇，常和他汀搭配进一步降“坏胆固醇”。"
+  advanced: "抑制 NPC1L1 介导的肠道胆固醇吸收；与他汀联用可进一步降低 LDL-C。"
+  pro: "耐受性较好，联用时关注肝功能与肌痛。"
+  actions:
+    - "抑制肠道胆固醇吸收"
+    - "降低 LDL-C"
+  organs: ["vascular", "metabolic"]
+  stages: [1, 2, 3, "4a"]
+  sources: ["中国血脂管理指南-2023"]
+  updatedAt: "2026-11-27"
+
+- id: "pcsk9i"
+  type: "drug"
+  name: "PCSK9 抑制剂"
+  abbr: "PCSK9i"
+  members: ["依洛尤单抗", "阿利西尤单抗"]
+  memberNotes:
+    "依洛尤单抗": "皮下注射，强效降低 LDL-C"
+    "阿利西尤单抗": "皮下注射，心血管获益证据充分"
+  plain: "注射类强效降脂药，能把“坏胆固醇”降得很低，适合高危或他汀不够的人。"
+  advanced: "抑制 PCSK9 与 LDL 受体结合，增加 LDL 受体回收，显著降低 LDL-C 并减少心血管事件。"
+  pro: "皮下注射，价格较高；适合 ASCVD 极高危或家族性高胆固醇血症。"
+  actions:
+    - "抑制 PCSK9，增加 LDL 受体"
+    - "强效降低 LDL-C"
+  organs: ["vascular", "metabolic"]
+  stages: [2, 3, "4a", "4b"]
+  sources: ["中国血脂管理指南-2023"]
+  updatedAt: "2026-11-27"
+
+- id: "ccb"
+  type: "drug"
+  name: "钙通道阻滞剂"
+  abbr: "CCB"
+  members: ["氨氯地平", "硝苯地平", "非洛地平"]
+  memberNotes:
+    "氨氯地平": "长效，每日一次，降压平稳"
+    "硝苯地平": "控释/缓释剂型可平稳降压"
+    "非洛地平": "长效二氢吡啶类，适合老年高血压"
+  plain: "让血管放松、扩张来降压，是常用的一线降压药。"
+  advanced: "阻断血管平滑肌 L 型钙通道，扩张外周动脉；二氢吡啶类降压强，适合老年与单纯收缩期高血压。"
+  pro: "可能踝部水肿、面部潮红；与 CYP3A4 相互作用需注意。"
+  actions:
+    - "扩张外周血管"
+    - "降低血压"
+  organs: ["heart", "vascular"]
+  stages: [1, 2, 3]
+  sources: ["中国高血压防治指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "beta-blocker"
+  type: "drug"
+  name: "β 受体阻滞剂"
+  abbr: "BB"
+  members: ["美托洛尔", "比索洛尔", "卡维地洛"]
+  memberNotes:
+    "美托洛尔": "常用，心衰与冠心病均可用"
+    "比索洛尔": "长效，选择性 β1 阻滞"
+    "卡维地洛": "兼有 α 阻滞，心衰循证充分"
+  plain: "让心脏跳得慢一点、省点力，用于心衰、冠心病和房颤控率。"
+  advanced: "阻断交感神经 β 受体，降低心率与心肌耗氧；HFrEF 的基石治疗之一。"
+  pro: "哮喘、严重心动过缓者慎用；不可突然停药。"
+  actions:
+    - "降低心率与心肌耗氧"
+    - "抑制交感神经过度激活"
+  organs: ["heart", "vascular"]
+  stages: [2, 3, "4a", "4b"]
+  sources: ["AHA-ACC-HF-2022", "中国高血压防治指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "diuretic"
+  type: "drug"
+  name: "利尿剂"
+  abbr: "Diuretic"
+  members: ["呋塞米", "托拉塞米", "氢氯噻嗪"]
+  memberNotes:
+    "呋塞米": "袢利尿剂，快速减轻水肿与容量负荷"
+    "托拉塞米": "袢利尿剂，作用较平稳"
+    "氢氯噻嗪": "噻嗪类，常用于高血压"
+  plain: "帮助身体排出多余的水和盐，减轻水肿、气短和血压。"
+  advanced: "袢利尿剂用于心衰容量负荷过重；噻嗪类用于高血压；需监测电解质与肾功能。"
+  pro: "注意低钾、低钠与肾前性损伤，定期复查电解质。"
+  actions:
+    - "促进钠水排泄"
+    - "减轻容量负荷与水肿"
+  organs: ["heart", "kidney"]
+  stages: [2, 3, "4a"]
+  sources: ["AHA-ACC-HF-2022", "中国高血压防治指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "steroidal-mra"
+  type: "drug"
+  name: "甾体盐皮质激素受体拮抗剂"
+  abbr: "MRA"
+  members: ["螺内酯", "依普利酮"]
+  memberNotes:
+    "螺内酯": "经典 MRA，注意男性乳房发育与高钾"
+    "依普利酮": "选择性更高，性激素相关副作用较少"
+  plain: "阻断醛固酮的“促纤维化”作用，是心衰的重要药物，但要盯血钾。"
+  advanced: "竞争性拮抗盐皮质激素受体，降低心衰死亡与住院；与 RAS 抑制剂联用时高钾风险增加。"
+  pro: "肾功能不全或高钾者慎用，启动后需监测血钾与肌酐。"
+  actions:
+    - "阻断盐皮质激素受体"
+    - "抗纤维化、减轻容量负荷"
+  organs: ["heart", "kidney"]
+  stages: [3, "4a", "4b"]
+  sources: ["AHA-ACC-HF-2022", "KDIGO-2024-CKD"]
+  updatedAt: "2026-11-27"
+
+- id: "antiplatelet"
+  type: "drug"
+  name: "抗血小板药"
+  abbr: "Antiplatelet"
+  members: ["阿司匹林", "氯吡格雷", "替格瑞洛"]
+  memberNotes:
+    "阿司匹林": "一级/二级预防常用，注意消化道出血"
+    "氯吡格雷": "P2Y12 抑制剂，常与阿司匹林联用"
+    "替格瑞洛": "作用更强，出血风险也更高"
+  plain: "防止血小板“抱团”形成血栓，用于心梗、中风等的预防。"
+  advanced: "通过抑制 COX-1 或 P2Y12 受体减少血小板聚集；ASCVD 二级预防的基石。"
+  pro: "评估出血风险，活动性出血或高出血风险者慎用。"
+  actions:
+    - "抑制血小板聚集"
+    - "降低动脉血栓事件"
+  organs: ["vascular", "heart"]
+  stages: [2, 3, "4a", "4b"]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "anticoagulant"
+  type: "drug"
+  name: "抗凝药"
+  abbr: "OAC"
+  members: ["华法林", "达比加群", "利伐沙班", "阿哌沙班"]
+  memberNotes:
+    "华法林": "需监测 INR，受饮食与药物影响大"
+    "达比加群": "直接凝血酶抑制剂，无需常规监测"
+    "利伐沙班": "Xa 因子抑制剂，固定剂量方便"
+    "阿哌沙班": "Xa 因子抑制剂，出血风险相对较低"
+  plain: "让血液不容易凝固，主要用于房颤患者预防中风。"
+  advanced: "维生素 K 拮抗剂或直接口服抗凝药（DOAC），降低房颤相关卒中与体循环栓塞。"
+  pro: "需评估出血风险与肾功能；DOAC 与华法林选择需个体化。"
+  actions:
+    - "抑制凝血级联"
+    - "降低房颤相关卒中风险"
+  organs: ["heart", "vascular"]
+  stages: [3, "4a", "4b"]
+  sources: ["ESC-2024-AF"]
+  updatedAt: "2026-11-27"
+
+- id: "bronchodilator"
+  type: "drug"
+  name: "支气管扩张剂"
+  abbr: "LABA/LAMA"
+  members: ["沙美特罗", "福莫特罗", "噻托溴铵", "乌美溴铵"]
+  memberNotes:
+    "沙美特罗": "长效 β2 激动剂（LABA）"
+    "福莫特罗": "起效快的 LABA，可按需使用"
+    "噻托溴铵": "长效抗胆碱能药（LAMA），每日一次"
+    "乌美溴铵": "LAMA，改善症状与肺功能"
+  plain: "让气道放松、张开，缓解慢阻肺的喘和憋。"
+  advanced: "LABA 激动 β2 受体、LAMA 阻断 M 受体，舒张支气管；是 COPD 症状管理的核心。"
+  pro: "注意心血管反应与吸入装置使用技巧。"
+  actions:
+    - "舒张支气管平滑肌"
+    - "改善气流受限与症状"
+  organs: ["lung"]
+  stages: [2, 3, "4a"]
+  sources: ["GOLD-2024-COPD"]
+  updatedAt: "2026-11-27"
+
+- id: "ics"
+  type: "drug"
+  name: "吸入糖皮质激素"
+  abbr: "ICS"
+  members: ["布地奈德", "氟替卡松", "倍氯米松"]
+  memberNotes:
+    "布地奈德": "常与福莫特罗组成联合吸入剂"
+    "氟替卡松": "常与沙美特罗联用"
+    "倍氯米松": "经典吸入激素"
+  plain: "吸入到肺里的抗炎药，减少气道炎症和急性加重，常用于特定慢阻肺或哮喘。"
+  advanced: "抑制气道炎症；COPD 中用于频繁急性加重且嗜酸粒细胞偏高者，常与 LABA 联用。"
+  pro: "注意口腔念珠菌感染，吸药后漱口；COPD 不单独用于长期治疗。"
+  actions:
+    - "抑制气道炎症"
+    - "减少急性加重"
+  organs: ["lung"]
+  stages: [2, 3, "4a"]
+  sources: ["GOLD-2024-COPD"]
+  updatedAt: "2026-11-27"
+
+- id: "pde5i"
+  type: "drug"
+  name: "PDE5 抑制剂"
+  abbr: "PDE5i"
+  members: ["西地那非", "他达拉非"]
+  memberNotes:
+    "西地那非": "短效，需注意与硝酸酯类禁忌"
+    "他达拉非": "长效，每日一次方案常用"
+  plain: "扩张肺血管、降低肺循环压力，用于肺动脉高压。"
+  advanced: "抑制磷酸二酯酶-5，增加 cGMP，舒张肺血管平滑肌；PAH 的基础靶向治疗之一。"
+  pro: "禁与硝酸酯类合用；注意血压与视力相关副作用。"
+  actions:
+    - "舒张肺血管"
+    - "降低肺动脉压力"
+  organs: ["lung", "heart"]
+  stages: [3, "4a"]
+  sources: ["ESC-2022-PH"]
+  updatedAt: "2026-11-27"
+
+- id: "era"
+  type: "drug"
+  name: "内皮素受体拮抗剂"
+  abbr: "ERA"
+  members: ["波生坦", "安立生坦", "马昔腾坦"]
+  memberNotes:
+    "波生坦": "需监测肝功能"
+    "安立生坦": "选择性 ETA 拮抗，肝毒性相对较低"
+    "马昔腾坦": "长效，每日一次"
+  plain: "阻断让肺血管收缩的“内皮素”，降低肺循环阻力。"
+  advanced: "拮抗内皮素 ETA/ETB 受体，抑制肺血管收缩与重构；用于 PAH。"
+  pro: "注意肝功能与体液潴留，定期复查。"
+  actions:
+    - "阻断内皮素受体"
+    - "抑制肺血管收缩与重构"
+  organs: ["lung", "heart"]
+  stages: [3, "4a"]
+  sources: ["ESC-2022-PH"]
+  updatedAt: "2026-11-27"
+
+- id: "prostaglandin"
+  type: "drug"
+  name: "前列环素类"
+  abbr: "Prostanoid"
+  members: ["依前列醇", "曲前列尼尔", "司来帕格"]
+  memberNotes:
+    "依前列醇": "持续静脉泵入，重症 PAH 使用"
+    "曲前列尼尔": "可皮下/静脉/吸入给药"
+    "司来帕格": "口服 IP 受体激动剂"
+  plain: "补充让肺血管舒张的“前列环素”，用于较重的肺动脉高压。"
+  advanced: "激活 IP 受体、升高 cAMP，舒张肺血管并抑制增殖；用于中高危 PAH。"
+  pro: "给药方式差异大，需专科管理；注意低血压与输注相关并发症。"
+  actions:
+    - "激活前列环素受体"
+    - "舒张肺血管、抑制重构"
+  organs: ["lung", "heart"]
+  stages: ["4a", "4b"]
+  sources: ["ESC-2022-PH"]
+  updatedAt: "2026-11-27"
+
+- id: "acute-gout-treatment"
+  type: "drug"
+  name: "痛风急性期抗炎"
+  abbr: "Acute gout"
+  members: ["秋水仙碱", "NSAIDs", "糖皮质激素"]
+  memberNotes:
+    "秋水仙碱": "越早用越好，注意腹泻与剂量"
+    "NSAIDs": "快速止痛抗炎，注意胃肠与肾损伤"
+    "糖皮质激素": "不能耐受前两者或肾功能不全时可选"
+  plain: "痛风发作时用来快速止痛消炎，越早用效果越好。"
+  advanced: "通过抑制炎症小体/前列腺素等控制急性关节炎；不降尿酸，需与长期降尿酸治疗衔接。"
+  pro: "CKD 患者慎用 NSAIDs；秋水仙碱需按肾功能调整剂量。"
+  actions:
+    - "快速控制急性关节炎"
+    - "减轻疼痛与炎症"
+  organs: ["kidney", "metabolic"]
+  stages: [2, 3]
+  sources: ["中国高尿酸血症与痛风诊疗指南-2019"]
+  updatedAt: "2026-11-27"
+
+# ── 并发症 / 血管 / CKD 扩展 ─────────────────────────────────
+- id: "peripheral-artery-disease"
+  type: "disease"
+  name: "外周动脉疾病"
+  abbr: "PAD"
+  plain: "腿部动脉被斑块堵住，走路时小腿酸痛、走一段就要停，严重时可溃烂甚至截肢。"
+  advanced: "下肢动脉粥样硬化导致狭窄或闭塞，表现为间歇性跛行、静息痛或组织缺损，常与冠心病、脑血管病共存。"
+  pro: "踝肱指数（ABI）≤0.90 提示 PAD；吸烟、糖尿病、CKD 是高危因素。"
+  organs: ["vascular"]
+  stages: [3, "4a", "4b"]
+  sources: ["AHA-2023-CKM-Advisory", "中国血脂管理指南-2023"]
+  updatedAt: "2026-11-27"
+
+- id: "diabetic-foot"
+  type: "disease"
+  name: "糖尿病足"
+  abbr: "Diabetic foot"
+  plain: "糖尿病让脚部神经和血管受损，出现麻木、溃疡，伤口不容易好，严重时可能截肢。"
+  advanced: "糖尿病周围神经病变与下肢动脉病变共同作用，导致足部溃疡、感染与坏疽，是糖尿病致残的重要原因。"
+  pro: "需定期检查足部皮肤、感觉与足背动脉搏动；按 Wagner 分级处理。"
+  organs: ["metabolic", "vascular"]
+  stages: [3, "4a", "4b"]
+  sources: ["中国2型糖尿病防治指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "hyperkalemia"
+  type: "disease"
+  name: "高钾血症"
+  abbr: "Hyperkalemia"
+  plain: "血里的钾太高，会让心跳变得不稳定，严重时可能引发致命心律失常。"
+  advanced: "血钾 > 5.5 mmol/L，常见于 CKD、使用 RAS 抑制剂/MRA 或急性肾损伤；可致肌无力与心律失常。"
+  pro: "CKD 与心衰用药期间需定期监测血钾；急性重度高钾需紧急处理。"
+  organs: ["kidney", "heart"]
+  stages: [3, "4a", "4b"]
+  sources: ["KDIGO-2024-CKD"]
+  updatedAt: "2026-11-27"
+
+- id: "renal-anemia"
+  type: "disease"
+  name: "肾性贫血"
+  abbr: "Renal anemia"
+  plain: "肾脏坏了以后，造血“指令”变少，人会觉得乏力、气短、脸色差。"
+  advanced: "CKD 时促红细胞生成素减少、铁利用障碍与慢性炎症共同导致贫血，加重心衰并降低生活质量。"
+  pro: "需评估血红蛋白与铁代谢；纠正贫血有助于改善心衰症状。"
+  organs: ["kidney", "heart"]
+  stages: [3, "4a", "4b"]
+  sources: ["KDIGO-2024-CKD"]
+  updatedAt: "2026-11-27"
+
+- id: "gouty-nephropathy"
+  type: "disease"
+  name: "痛风性肾病"
+  abbr: "Gouty nephropathy"
+  plain: "尿酸结晶沉积在肾脏，慢慢损伤肾功能，早期可能只有夜尿多或泡沫尿。"
+  advanced: "尿酸盐结晶沉积于肾间质与肾小管，引起间质炎症、纤维化与结石，最终可进展为 CKD。"
+  pro: "控制血尿酸达标可延缓进展；避免使用升高尿酸的药物。"
+  organs: ["kidney", "metabolic"]
+  stages: [2, 3, "4a"]
+  sources: ["中国高尿酸血症与痛风诊疗指南-2019", "KDIGO-2024-CKD"]
+  updatedAt: "2026-11-27"
+
+- id: "ckd-mbd"
+  type: "disease"
+  name: "慢性肾脏病-矿物质骨异常"
+  abbr: "CKD-MBD"
+  plain: "肾功能下降后，钙、磷和维生素 D 失衡，骨头变脆、血管变硬。"
+  advanced: "CKD 导致的钙磷代谢紊乱、甲状旁腺功能亢进与骨矿化异常，促进血管钙化与心血管事件。"
+  pro: "监测血磷、血钙、PTH 与维生素 D；控制血磷有助于减轻血管钙化。"
+  organs: ["kidney", "vascular"]
+  stages: [3, "4a", "4b"]
+  sources: ["KDIGO-2024-CKD"]
+  updatedAt: "2026-11-27"
+
+- id: "sarcopenia"
+  type: "disease"
+  name: "肌少症"
+  abbr: "Sarcopenia"
+  plain: "肌肉量和力量下降，走路变慢、容易跌倒，常和肥胖、糖尿病一起出现。"
+  advanced: "与年龄、胰岛素抵抗、慢性炎症和营养不足相关的骨骼肌质量与功能下降；肥胖合并肌少症称肌少性肥胖。"
+  pro: "抗阻运动与足量蛋白是基础；合并代谢病时需综合管理。"
+  organs: ["metabolic"]
+  stages: [2, 3, "4a"]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+# ── 机制补充 ─────────────────────────────────────────────────
+- id: "hyperinsulinemia"
+  type: "mechanism"
+  name: "高胰岛素血症"
+  plain: "身体为了压住血糖分泌了过多胰岛素，反而促进钠潴留、交感兴奋和血管收缩。"
+  advanced: "胰岛素抵抗时代的代偿性高胰岛素血症，可通过肾小管钠重吸收、交感激活与内皮损伤升高血压。"
+  organs: ["metabolic", "vascular"]
+  stages: [1, 2]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "myocardial-fibrosis"
+  type: "mechanism"
+  name: "心肌纤维化"
+  plain: "心脏肌肉里长出“疤痕”，心脏变硬、舒张变差，容易心衰和房颤。"
+  advanced: "慢性炎症、RAAS 与代谢应激促进成纤维细胞活化与胶原沉积，导致心室僵硬与心律失常基质。"
+  organs: ["heart"]
+  stages: [2, 3, "4a", "4b"]
+  sources: ["AHA-ACC-HF-2022"]
+  updatedAt: "2026-11-27"
+
+- id: "pulmonary-vascular-remodeling"
+  type: "mechanism"
+  name: "肺血管重构"
+  plain: "肺部小血管长期缺氧后壁变厚、管腔变窄，肺动脉压力随之升高。"
+  advanced: "慢性低氧与炎症导致肺小动脉内膜增生、中膜肥厚与丛状病变，是肺高压的核心病理。"
+  organs: ["lung"]
+  stages: [2, 3, "4a"]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+# ── 指标补充 ─────────────────────────────────────────────────
+- id: "serum-creatinine"
+  type: "marker"
+  name: "血肌酐"
+  abbr: "SCr"
+  plain: "肌肉代谢产生的废物，靠肾脏排出；血里越高，通常说明肾功能越差。"
+  advanced: "用于估算 eGFR 的常用指标，受肌肉量影响；需结合年龄、性别与胱抑素 C 解读。"
+  pro: "单次肌酐正常不代表肾功能正常，应结合 eGFR 与尿检。"
+  organs: ["kidney"]
+  stages: [1, 2, 3, "4a", "4b"]
+  sources: ["KDIGO-2024-CKD"]
+  updatedAt: "2026-11-27"
+
+- id: "fasting-insulin"
+  type: "marker"
+  name: "空腹胰岛素"
+  abbr: "FINS"
+  plain: "空腹时血里的胰岛素水平，偏高常提示身体对胰岛素不敏感。"
+  advanced: "结合空腹血糖可计算 HOMA-IR，用于评估胰岛素抵抗程度。"
+  pro: "不同检测方法差异较大，趋势比单次数值更有意义。"
+  organs: ["metabolic"]
+  stages: [1, 2]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "abi"
+  type: "marker"
+  name: "踝肱指数"
+  abbr: "ABI"
+  plain: "脚踝和上臂血压的比值，偏低说明腿部动脉可能堵了。"
+  advanced: "踝部收缩压与肱动脉收缩压之比，≤0.90 提示外周动脉疾病，>1.30 提示血管钙化。"
+  pro: "糖尿病与 CKD 患者常合并血管钙化，ABI 可能假性正常。"
+  organs: ["vascular"]
+  stages: [3, "4a", "4b"]
+  sources: ["中国血脂管理指南-2023"]
+  updatedAt: "2026-11-27"
+
+- id: "six-minute-walk"
+  type: "marker"
+  name: "6 分钟步行距离"
+  abbr: "6MWD"
+  plain: "6 分钟内能走多远，用来评估心肺功能和活动耐力。"
+  advanced: "反映亚极量运动耐量，用于心衰与肺高压的功能分级与疗效评估。"
+  pro: "受年龄、身高与合并症影响，需结合基线变化解读。"
+  organs: ["heart", "lung"]
+  stages: [3, "4a", "4b"]
+  sources: ["AHA-ACC-HF-2022"]
+  updatedAt: "2026-11-27"
+
+# ── 药物补充 ─────────────────────────────────────────────────
+- id: "esa"
+  type: "drug"
+  name: "促红细胞生成素 / 铁剂"
+  abbr: "ESA"
+  members: ["促红素", "蔗糖铁", "口服铁剂"]
+  memberNotes:
+    "促红素": "纠正肾性贫血，需监测血压与血栓风险"
+    "蔗糖铁": "静脉补铁，改善铁缺乏"
+    "口服铁剂": "补充造血原料，需注意胃肠道反应"
+  plain: "给造血“加油”的药，用来改善肾性贫血带来的乏力和气短。"
+  advanced: "ESA 刺激红细胞生成，铁剂补充造血原料；需纠正铁缺乏后再评估 ESA 反应。"
+  pro: "目标血红蛋白不宜过高；需监测血压、血栓与铁代谢。"
+  actions:
+    - "刺激红细胞生成"
+    - "补充铁储备"
+    - "改善肾性贫血相关症状"
+  organs: ["kidney", "heart"]
+  stages: [3, "4a", "4b"]
+  sources: ["KDIGO-2024-CKD"]
+  updatedAt: "2026-11-27"
+
+- id: "potassium-binder"
+  type: "drug"
+  name: "钾结合剂"
+  abbr: "K binder"
+  members: ["环硅酸锆钠", "帕替罗姆"]
+  memberNotes:
+    "环硅酸锆钠": "在肠道结合钾，快速降低血钾"
+    "帕替罗姆": "长期控制血钾，便于维持 RAS 抑制剂/MRA"
+  plain: "在肠道里“抓住”钾排出去的药，用来控制高钾血症。"
+  advanced: "通过肠道钾结合降低血钾，使 CKD/心衰患者更易耐受 RAS 抑制剂与 MRA。"
+  pro: "急性重度高钾仍需紧急处理；注意与其他口服药的服药间隔。"
+  actions:
+    - "肠道结合钾，降低血钾"
+    - "帮助维持 RAAS 抑制剂/MRA 治疗"
+  organs: ["kidney"]
+  stages: [3, "4a", "4b"]
+  sources: ["KDIGO-2024-CKD"]
+  updatedAt: "2026-11-27"
+
 - id: "urate-lowering"
   type: "drug"
   name: "降尿酸治疗（别嘌醇/非布司他/苯溴马隆）"
   abbr: "ULT"
   members: ["别嘌醇", "非布司他", "苯溴马隆"]
   memberNotes:
-    "别嘌醇": "抑制黄嘌呤核醇酶，一线降尿酸，启动需低剂量、缓慢滴定"
+    "别嘌醇": "抑制黄嘌呤氧化酶，一线降尿酸，启动需低剂量、缓慢滴定"
     "非布司他": "选择性黄嘌呤核醇酶抑制剂，肾功能不全时相对安全"
     "苯溴马隆": "促肾排尿酸，需注意肝毒性与急性发作风险"
   plain: "一类让血尿酸降下来的药，分为“抑制生成”和“促排泄”两类，用于防止痛风反复发作并保护肾脏。"

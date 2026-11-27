@@ -6,7 +6,7 @@
  * 校验失败即中断构建。若后续改用 zod，需在 docs/DECISIONS.md 补 ADR。
  */
 
-export const ORGANS = ['heart', 'kidney', 'lung', 'metabolic', 'vascular'] as const;
+export const ORGANS = ['heart', 'kidney', 'lung', 'metabolic', 'vascular', 'oncology'] as const;
 export type Organ = (typeof ORGANS)[number];
 
 export const CONCEPT_TYPES = [

@@ -103,3 +103,30 @@
   summary: "血尿酸诊断标准、急性痛风治疗与长期降尿酸目标，强调高尿酸血症与高血压、CKD、代谢综合征的关联。"
   url: "http://www.cse.org.cn/"
 
+- id: "GOLD-2024-COPD"
+  name: "GOLD 2024 慢阻肺诊断、治疗与预防全球策略"
+  org: "慢性阻塞性肺疾病全球倡议（GOLD）"
+  year: 2024
+  region: "国际"
+  scope: "慢性阻塞性肺疾病"
+  summary: "按症状与急性加重风险分组管理，支气管扩张剂为核心，部分患者联合吸入激素。"
+  url: "https://goldcopd.org/"
+
+- id: "ESC-2024-AF"
+  name: "2024 ESC 心房颤动管理指南"
+  org: "欧洲心脏病学会（ESC）"
+  year: 2024
+  region: "国际"
+  scope: "心房颤动"
+  summary: "以卒中风险分层指导抗凝，强调共病管理与节律/心率控制。"
+  url: "https://www.escardio.org/"
+
+- id: "ESC-2022-PH"
+  name: "2022 ESC/ERS 肺动脉高压诊断与治疗指南"
+  org: "ESC / ERS"
+  year: 2022
+  region: "国际"
+  scope: "肺动脉高压"
+  summary: "按危险分层选择靶向药物，涵盖内皮素、NO-cGMP 与前列环素通路。"
+  url: "https://www.escardio.org/"
+
