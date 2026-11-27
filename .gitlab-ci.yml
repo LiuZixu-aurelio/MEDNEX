@@ -55,4 +55,5 @@ deploy_production:
     name: production
     url: $DEPLOY_URL
   rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $DEPLOY_HOST'
+    - when: never
