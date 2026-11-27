@@ -1,8 +1,11 @@
 # MEDNEX nginx 示例配置
-# 用法：把 out/ 部署到 root 指向的目录，静态导出用 try_files 兼容无扩展名路径。
+#
+# 方案 A（推荐，不动 GitLab）：独立端口 8080
+# GitLab 自带的 nginx 通常占用 80/443，这里用 8080 起一个独立静态站点，
+# 访问地址：http://<服务器IP>:8080
 server {
-    listen 80;
-    server_name mednex.example.com;
+    listen 8080;
+    server_name _;
 
     root /var/www/mednex;
     index index.html;
@@ -23,3 +26,15 @@ server {
         internal;
     }
 }
+
+# 方案 B（可选）：如果你有独立域名 mednex.navix.cool 且自己的反向代理，
+# 把它反代到 http://127.0.0.1:8080 即可，无需改 GitLab 配置。
+#
+# server {
+#     listen 80;
+#     server_name mednex.navix.cool;
+#     location / {
+#         proxy_pass http://127.0.0.1:8080;
+#         proxy_set_header Host $host;
+#     }
+# }
