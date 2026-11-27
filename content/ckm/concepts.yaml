@@ -1,0 +1,638 @@
+# CKM 知识图谱 — 节点（Concept）
+# 唯一事实来源：图谱 / 疾病地图 / 药物矩阵 / 术语表 / 测验均由此渲染。
+# 所有医学表述与来源均需临床医生审核后方可上线（见 docs/CURRENT_STATE.md）。
+# 字段定义见 docs/ARCHITECTURE.md §4。
+
+# ── 疾病 disease ─────────────────────────────────────────────
+- id: "obesity"
+  type: "disease"
+  name: "肥胖 / 内脏脂肪增多"
+  abbr: "Obesity"
+  plain: "不只是体重数字大，而是脂肪堆到了不该堆的地方（肚子里的内脏）。这种脂肪会‘乱说话’，悄悄伤血管、伤肾。"
+  advanced: "以 BMI 或腰围定义的脂肪过多，尤其是内脏脂肪与异位脂肪沉积；是 CKM 1 期的定义性表现，也是整条链条的上游驱动。"
+  pro: "BMI ≥ 24（中国超重）/ ≥ 28（肥胖）；腹型肥胖男腰围 ≥ 90cm、女 ≥ 85cm。内脏脂肪通过脂肪因子与炎症驱动胰岛素抵抗。"
+  organs: ["metabolic"]
+  stages: [1]
+  sources: ["AHA-2023-CKM-Advisory", "中国肥胖症诊疗指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "metabolic-syndrome"
+  type: "disease"
+  name: "代谢综合征"
+  abbr: "MetS"
+  plain: "腹型肥胖、血压高、血糖高、血脂乱、好胆固醇低——凑齐几项就叫代谢综合征，是心肾问题的‘集合预警’。"
+  advanced: "以腹型肥胖、血压升高、血糖异常、甘油三酯升高、HDL-C 降低为组分的临床簇，共同指向胰岛素抵抗。"
+  pro: "多项组分聚集时心血管风险显著升高；是 CKM 2 期的重要入口。"
+  organs: ["metabolic", "vascular"]
+  stages: [2]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "prediabetes"
+  type: "disease"
+  name: "糖尿病前期"
+  abbr: "Prediabetes"
+  plain: "血糖已经偏高，但还没到糖尿病。这个阶段最值得干预，因为还能‘拉回来’。"
+  advanced: "空腹血糖受损或糖耐量异常或 HbA1c 5.7%–6.4%，是 T2DM 的前驱状态，常伴胰岛素抵抗。"
+  pro: "生活方式干预可显著延缓甚至逆转进展为 T2DM。"
+  organs: ["metabolic"]
+  stages: [2]
+  sources: ["ADA-SOC-2025"]
+  updatedAt: "2026-11-27"
+
+- id: "type-2-diabetes"
+  type: "disease"
+  name: "2 型糖尿病"
+  abbr: "T2DM"
+  plain: "身体对胰岛素不敏感、分泌又跟不上，血糖长期偏高。高血糖像‘糖水泡血管’，慢慢伤肾、伤心、伤眼。"
+  advanced: "以胰岛素抵抗和 β 细胞功能减退为核心，长期高血糖通过糖基化、氧化应激与炎症损伤微血管与大血管。"
+  pro: "是 CKM 2 期的核心驱动；肾脏与心血管并发症是主要致残致死原因。"
+  organs: ["metabolic", "kidney", "vascular", "heart"]
+  stages: [2]
+  sources: ["ADA-SOC-2025", "中国2型糖尿病防治指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "dyslipidemia"
+  type: "disease"
+  name: "血脂异常"
+  abbr: "Dyslipidemia"
+  plain: "血里的‘油’比例不对：坏胆固醇或甘油三酯偏高，好胆固醇偏低，容易在血管壁‘结垢’。"
+  advanced: "LDL-C 升高、甘油三酯升高、HDL-C 降低等脂质谱异常，是动脉粥样硬化的主要驱动。"
+  pro: "LDL-C 是 ASCVD 的核心可干预靶点；CKM 2 期常见组分。"
+  organs: ["metabolic", "vascular"]
+  stages: [2]
+  sources: ["AHA-2023-CKM-Advisory", "中国血脂管理指南-2023"]
+  updatedAt: "2026-11-27"
+
+- id: "hypertension"
+  type: "disease"
+  name: "高血压"
+  abbr: "HTN"
+  plain: "血管里的压力长期偏高，像水管一直高压，时间久了管壁变硬、心脏和肾脏都被‘累坏’。"
+  advanced: "持续血压升高，通过机械应力、RAAS 与交感激活导致左室肥厚、动脉硬化与肾小动脉损伤。"
+  pro: "是 CKM 2 期风险因素，也是 CKD 与心衰的关键加速器；多数患者需联合降压。"
+  organs: ["heart", "kidney", "vascular"]
+  stages: [2]
+  sources: ["中国高血压防治指南-2024", "AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "ascvd"
+  type: "disease"
+  name: "动脉粥样硬化性心血管病"
+  abbr: "ASCVD"
+  plain: "血管内壁长了‘斑块’，把管道越堵越窄；堵在心脏叫冠心病，堵在脑子叫脑卒中。"
+  advanced: "以动脉粥样斑块形成为基础的心肌梗死、缺血性卒中、外周动脉病等临床事件的统称。"
+  pro: "CKM 3 期（亚临床）与 4 期（临床）的核心终点；LDL-C、血压、血糖、吸烟是主要可干预因素。"
+  organs: ["heart", "vascular"]
+  stages: [3, "4a", "4b"]
+  redFlags: ["胸痛或胸闷持续不缓解", "突发一侧肢体无力或言语不清"]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "heart-failure"
+  type: "disease"
+  name: "心力衰竭"
+  abbr: "HF"
+  plain: "心脏‘泵’不动了，血打不出去，于是气短、乏力、腿肿。CKM 里最常见的‘终点’之一。"
+  advanced: "心脏结构或功能异常导致充盈压升高或心排血量不足的临床综合征；CKM 中以 HFpEF 尤为常见。"
+  pro: "按 LVEF 分为 HFrEF/HFmrEF/HFpEF；HFrEF 有 GDMT 四联，HFpEF 以 SGLT2i 等为基石。"
+  organs: ["heart", "kidney"]
+  stages: [3, "4a", "4b"]
+  redFlags: ["静息气短加重", "夜间不能平卧", "下肢水肿迅速加重"]
+  sources: ["AHA-ACC-HF-2022", "AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "atrial-fibrillation"
+  type: "disease"
+  name: "心房颤动"
+  abbr: "AF"
+  plain: "心跳变得又快又乱，容易形成血栓，增加中风风险；常和高血压、肥胖、肾病一起出现。"
+  advanced: "最常见的持续性心律失常，与心房结构重构、炎症、容量负荷相关，显著增加卒中与心衰风险。"
+  pro: "CKM 中与肥胖、OSA、CKD 强相关；抗凝需按 CHA2DS2-VASc 评估。"
+  organs: ["heart"]
+  stages: [2, 3, "4a", "4b"]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "ckd"
+  type: "disease"
+  name: "慢性肾脏病"
+  abbr: "CKD"
+  plain: "肾脏慢慢‘漏’和‘堵’：漏的是蛋白，堵的是排毒能力。早期没感觉，所以要靠验血验尿发现。"
+  advanced: "肾脏结构或功能异常持续 ≥ 3 个月，按 eGFR（G1–G5）与白蛋白尿（A1–A3）分层。"
+  pro: "CKM 2 期起纳入；是心血管事件的独立危险因素，也是 4b 期的定义要素。"
+  organs: ["kidney"]
+  stages: [2, 3, "4a", "4b"]
+  sources: ["KDIGO-2024-CKD", "AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "diabetic-kidney-disease"
+  type: "disease"
+  name: "糖尿病肾病"
+  abbr: "DKD"
+  plain: "糖尿病把肾里的‘滤网’泡坏了，先漏蛋白，再慢慢失去过滤能力。"
+  advanced: "糖尿病所致的慢性肾脏病，以白蛋白尿与 eGFR 下降为特征，常伴肾小球高滤过与 RAAS 激活。"
+  pro: "早期以 UACR 升高为窗口；RASi、SGLT2i、finerenone 是延缓进展的关键。"
+  organs: ["kidney", "metabolic"]
+  stages: [2, 3]
+  sources: ["KDIGO-2022-Diabetes-CKD"]
+  updatedAt: "2026-11-27"
+
+- id: "masld"
+  type: "disease"
+  name: "代谢相关脂肪性肝病"
+  abbr: "MASLD"
+  plain: "肝脏里堆了多余的脂肪，常和肥胖、糖尿病结伴出现，是代谢紊乱的‘肝脏版本’。"
+  advanced: "与代谢功能障碍相关的肝脏脂肪沉积，可进展为脂肪性肝炎与纤维化；与胰岛素抵抗密切相关。"
+  pro: "CKM 的同源共病，常被漏诊；减重是核心干预。"
+  organs: ["metabolic"]
+  stages: [1, 2]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+# ── 机制 mechanism ───────────────────────────────────────────
+- id: "insulin-resistance"
+  type: "mechanism"
+  name: "胰岛素抵抗"
+  abbr: "IR"
+  plain: "身体对胰岛素‘不敏感’了，只好分泌更多胰岛素来压血糖；多出来的胰岛素会顺手把血压和血脂也带坏。"
+  advanced: "靶组织对胰岛素敏感性下降，代偿性高胰岛素血症经钠潴留、交感激活、肝脂合成增加等途径，同时驱动高血压、血脂异常与肾小球高滤过。"
+  pro: "HOMA-IR 升高；与 eGFR 下降、UACR 升高、左室肥厚独立相关，是 CKM 1–2 期的核心可干预枢纽。"
+  organs: ["metabolic", "kidney", "vascular"]
+  stages: [1, 2]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "adipose-dysfunction"
+  type: "mechanism"
+  name: "脂肪组织功能障碍"
+  abbr: "Adipose dysfunction"
+  plain: "脂肪不是‘死肉’，它会分泌信号分子。脂肪太多、堆错地方时，这些信号就变成了‘慢性发炎’的帮凶。"
+  advanced: "内脏与异位脂肪的脂解增强、脂肪因子失衡（瘦素↑、脂联素↓）与炎症因子释放，导致全身低度炎症与内皮损伤。"
+  pro: "是 CKM 1 期的机制核心；与 RAAS 激活、胰岛素抵抗互为因果。"
+  organs: ["metabolic", "vascular"]
+  stages: [1, 2]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "raas-activation"
+  type: "mechanism"
+  name: "RAAS / 醛固酮过度激活"
+  abbr: "RAAS"
+  plain: "身体里一套‘保钠保水、收缩血管’的系统开过头了，会让心脏和肾脏一起变硬、变纤维化。"
+  advanced: "肾素-血管紧张素-醛固酮系统过度激活，经血管收缩、钠潴留与促纤维化作用，同时损伤心肌与肾间质。"
+  pro: "是 RASi 与 finerenone 的共同作用靶点，也是‘心肾同损’的分子基础。"
+  organs: ["heart", "kidney", "vascular"]
+  stages: [2, 3]
+  sources: ["AHA-2023-CKM-Advisory", "KDIGO-2024-CKD"]
+  updatedAt: "2026-11-27"
+
+- id: "sympathetic-activation"
+  type: "mechanism"
+  name: "交感神经激活"
+  abbr: "Sympathetic activation"
+  plain: "身体的‘警报系统’长期拉响，心跳加快、血管收紧、肾脏少排水，血压就上去了。"
+  advanced: "高胰岛素血症、容量负荷与肾脏缺血反射性增强交感张力，进一步升高血压并加重心肾负担。"
+  pro: "与肥胖、OSA、CKD 强相关；是难治性高血压的机制之一。"
+  organs: ["heart", "kidney", "vascular"]
+  stages: [2, 3]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "glomerular-hyperfiltration"
+  type: "mechanism"
+  name: "肾小球高滤过"
+  abbr: "Hyperfiltration"
+  plain: "肾脏的‘滤网’被迫超负荷运转，短期看还行，长期会被‘累坏’，先漏蛋白、再掉功能。"
+  advanced: "高血糖与高蛋白摄入等导致入球小动脉扩张、肾小球内压升高，早期表现为 GFR 升高与白蛋白尿。"
+  pro: "是糖尿病肾病最早的可逆窗口；UACR 筛查可早期发现。"
+  organs: ["kidney"]
+  stages: [2, 3]
+  sources: ["KDIGO-2022-Diabetes-CKD"]
+  updatedAt: "2026-11-27"
+
+- id: "volume-overload"
+  type: "mechanism"
+  name: "容量负荷过重"
+  abbr: "Volume overload"
+  plain: "身体里‘水太多’排不出去，血压升高、心脏被撑大、腿也肿了。"
+  advanced: "肾脏排钠排水能力下降或心衰导致静脉淤血，引起细胞外液增多、前负荷升高。"
+  pro: "连接 CKD 与心衰的关键环节；利尿剂与 SGLT2i 可改善。"
+  organs: ["heart", "kidney"]
+  stages: [3, "4a", "4b"]
+  sources: ["AHA-ACC-HF-2022"]
+  updatedAt: "2026-11-27"
+
+# ── 肺 lung（CKLM 扩展维度）─────────────────────────────
+- id: "osa"
+  type: "disease"
+  name: "阻塞性睡眠呼吸暂停"
+  abbr: "OSA"
+  plain: "睡觉时气道反复塌陷、憋气、缺氧，自己却常常不知道；它会让血压、血糖、心律都变差。"
+  advanced: "睡眠中上气道反复阻塞导致间歇性低氧、睡眠碎片化与交感激活，是高血压、房颤与胰岛素抵抗的重要上游因素。"
+  pro: "与肥胖强相关；多导睡眠监测（AHI）诊断；减重与 CPAP 是核心干预。"
+  organs: ["lung", "heart", "metabolic"]
+  stages: [1, 2, 3]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "copd"
+  type: "disease"
+  name: "慢性阻塞性肺疾病"
+  abbr: "COPD"
+  plain: "气道长期发炎、变窄，呼气费力，容易缺氧；长期缺氧会连累心脏和全身。"
+  advanced: "以持续气流受限为特征的慢性气道疾病，可导致慢性低氧、肺动脉高压与肺源性心脏病。"
+  pro: "与吸烟强相关；常与心血管病共存，急性加重增加心血管事件风险。"
+  organs: ["lung", "heart"]
+  stages: [2, 3, "4a"]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "pulmonary-hypertension"
+  type: "disease"
+  name: "肺动脉高压 / 肺源性心脏病"
+  abbr: "PH"
+  plain: "肺里的血管压力过高，右心要更用力泵血，久了右心会被拖垮。"
+  advanced: "肺循环压力升高，可由慢性低氧（如 COPD、OSA）引起，导致右心室负荷增加与右心衰。"
+  pro: "慢性肺病相关肺高压属第 3 类；治疗以纠正低氧与基础肺病为主。"
+  organs: ["lung", "heart"]
+  stages: [3, "4a"]
+  sources: ["AHA-ACC-HF-2022"]
+  updatedAt: "2026-11-27"
+
+- id: "hypoxemia"
+  type: "mechanism"
+  name: "慢性低氧血症"
+  abbr: "Hypoxemia"
+  plain: "血里氧气长期不够，身体只好让心跳加快、血管收缩来代偿，结果心、肾、血管都被拖累。"
+  advanced: "由 OSA、COPD 等引起的持续或间歇性低氧，激活交感与 RAAS、促进炎症与胰岛素抵抗，并升高肺循环压力。"
+  pro: "是连接肺与心、肾、代谢的关键中间环节。"
+  organs: ["lung", "heart", "kidney", "vascular"]
+  stages: [2, 3]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "cpap"
+  type: "drug"
+  name: "气道正压通气（CPAP）"
+  abbr: "CPAP"
+  members: ["CPAP 呼吸机", "BiPAP 双水平通气"]
+  memberNotes:
+    "CPAP 呼吸机": "中重度 OSA 一线治疗"
+    "BiPAP 双水平通气": "合并通气不足/肥胖低通气时考虑"
+  plain: "睡觉时戴一个面罩，用气流把气道“撑开”，减少憋气和缺氧。"
+  advanced: "持续气道正压通过维持上气道开放改善间歇性低氧与睡眠结构，是中重度 OSA 的一线治疗。"
+  pro: "对合并 OSA 的高血压、房颤管理有辅助价值；依从性是关键。"
+  actions:
+    - "维持上气道开放"
+    - "改善夜间低氧与睡眠结构"
+    - "降低血压、改善白天嗜睡"
+  organs: ["lung"]
+  stages: [1, 2, 3]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "spo2"
+  type: "marker"
+  name: "血氧饱和度"
+  abbr: "SpO2"
+  plain: "血液里携带氧气的比例，偏低提示身体可能长期缺氧。"
+  advanced: "脉搏血氧饱和度，可用于筛查低氧；夜间连续监测有助于发现睡眠呼吸暂停。"
+  pro: "静息 SpO2 偏低或夜间反复下降提示需进一步评估。"
+  organs: ["lung"]
+  stages: [2, 3]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+- id: "cardiorenal-syndrome"
+  type: "mechanism"
+  name: "心肾综合征"
+  abbr: "CRS"
+  plain: "心脏和肾脏互相拖累：心衰让肾缺血、肾坏又让心更累，形成恶性循环。"
+  advanced: "心脏或肾脏一方急/慢性功能障碍引起另一方功能受损的临床综合征，按起病顺序分为 1–5 型。"
+  pro: "是 CKM 4 期管理的核心难点；治疗需兼顾容量、灌注与药物肾毒性。"
+  organs: ["heart", "kidney"]
+  stages: ["4a", "4b"]
+  sources: ["AHA-ACC-HF-2022"]
+  updatedAt: "2026-11-27"
+
+- id: "vascular-calcification"
+  type: "mechanism"
+  name: "血管钙化"
+  abbr: "Vascular calcification"
+  plain: "血管壁里‘长了骨头’，变硬失去弹性，心脏泵血更费劲，也更容易心梗。"
+  advanced: "CKD 中钙磷代谢紊乱、FGF23 升高与促钙化因子失衡，导致血管中膜钙化与动脉僵硬度增加。"
+  pro: "是 CKD 患者心血管死亡的强预测因素；与左室肥厚、心衰相关。"
+  organs: ["vascular", "heart", "kidney"]
+  stages: [3, "4a", "4b"]
+  sources: ["KDIGO-2024-CKD"]
+  updatedAt: "2026-11-27"
+
+- id: "chronic-inflammation"
+  type: "mechanism"
+  name: "慢性低度炎症"
+  abbr: "Chronic inflammation"
+  plain: "身体长期处在‘低烧’式的发炎状态，看不见摸不着，却在慢慢腐蚀血管和器官。"
+  advanced: "内脏脂肪与尿毒症环境驱动的 IL-6、TNF-α、CRP 等持续升高，促进内皮功能障碍与动脉粥样硬化。"
+  pro: "是 CKM 各器官共同的‘背景噪音’，也是肥胖与 CKD 的交汇点。"
+  organs: ["vascular", "metabolic", "kidney"]
+  stages: [1, 2, 3]
+  sources: ["AHA-2023-CKM-Advisory"]
+  updatedAt: "2026-11-27"
+
+# ── 药物 drug ────────────────────────────────────────────────
+- id: "sglt2i"
+  type: "drug"
+  name: "SGLT2 抑制剂"
+  abbr: "SGLT2i"
+  members: ["达格列净", "恩格列净", "卡格列净"]
+  memberNotes:
+    "达格列净": "心衰住院获益证据充分，适用面广"
+    "恩格列净": "心衰与肾脏结局双证据"
+    "卡格列净": "肾脏与心衰结局证据；注意足部与骨折风险"
+  plain: "一类‘让糖从尿里排走’的药，后来发现它还能护心和护肾，是少见的‘一药管三处’。"
+  advanced: "抑制肾近端小管钠-葡萄糖协同转运，降糖之外通过改善肾小球血流动力学、利钠与代谢效应实现心肾保护。"
+  pro: "用于心衰（全射血分数）、CKD 与 T2DM；起始时注意容量状态与 eGFR 阈值（按说明书）。"
+  actions:
+    - "抑制肾小管 SGLT2，促进尿糖排出"
+    - "降低肾小球内压、减少蛋白尿"
+    - "利钠利尿，改善心衰结局"
+  organs: ["heart", "kidney", "metabolic"]
+  stages: [2, 3, "4a"]
+  sources: ["KDIGO-2024-CKD", "AHA-ACC-HF-2022"]
+  updatedAt: "2026-11-27"
+
+- id: "glp1-ra"
+  type: "drug"
+  name: "GLP-1 受体激动剂"
+  abbr: "GLP-1 RA"
+  members: ["司美格鲁肽", "利拉鲁肽", "度拉糖肽"]
+  memberNotes:
+    "司美格鲁肽": "减重与心血管获益证据强"
+    "利拉鲁肽": "心血管获益证据较早，需每日注射"
+    "度拉糖肽": "每周一次，依从性较好"
+  plain: "一类‘让人更饱、吃得更少’的针剂，能显著减重、降糖，还被证明能降低心血管和肾脏风险。"
+  advanced: "激活胰高血糖素样肽-1 受体，促进葡萄糖依赖性胰岛素分泌、延缓胃排空、抑制食欲；部分药物有明确 MACE 与肾脏结局获益。"
+  pro: "用于 T2DM、肥胖及高危人群；具体适应症与肾脏获益因药物而异（按说明书与指南）。"
+  actions:
+    - "促进葡萄糖依赖性胰岛素分泌"
+    - "延缓胃排空"
+    - "抑制食欲、增加饱腹感"
+    - "减重并改善心血管结局"
+  organs: ["metabolic", "heart", "kidney", "vascular"]
+  stages: [1, 2, 3]
+  sources: ["ADA-SOC-2025", "KDIGO-2022-Diabetes-CKD"]
+  updatedAt: "2026-11-27"
+
+- id: "finerenone"
+  type: "drug"
+  name: "非甾体盐皮质激素受体拮抗剂"
+  abbr: "ns-MRA"
+  members: ["非奈利酮"]
+  memberNotes:
+    "非奈利酮": "选择性 ns-MRA，需监测血钾"
+  plain: "一种‘抗纤维化’的药，专门对付心脏和肾脏变硬的过程，常和别的护肾药搭配用。"
+  advanced: "选择性阻断盐皮质激素受体，抑制炎症与纤维化，减少白蛋白尿并延缓 CKD 进展；对心衰亦有获益证据。"
+  pro: "用于 T2DM 相关 CKD（伴白蛋白尿）及部分心衰；需监测血钾与 eGFR。"
+  actions:
+    - "选择性阻断盐皮质激素受体"
+    - "抑制心脏与肾脏纤维化"
+    - "减少白蛋白尿、延缓 CKD"
+  organs: ["kidney", "heart"]
+  stages: [2, 3, "4a"]
+  sources: ["KDIGO-2022-Diabetes-CKD"]
+  updatedAt: "2026-11-27"
+
+- id: "rasi"
+  type: "drug"
+  name: "RAS 抑制剂（ACEI/ARB）"
+  abbr: "RASi"
+  members: ["依那普利", "缬沙坦", "氯沙坦"]
+  memberNotes:
+    "依那普利": "ACEI，可能干咳"
+    "缬沙坦": "ARB，干咳少"
+    "氯沙坦": "ARB，兼有降尿酸作用"
+  plain: "一类‘放松血管、减少蛋白漏出’的老牌降压药，是护肾护心的基石。"
+  advanced: "抑制 RAAS，降低肾小球内压与白蛋白尿，延缓 CKD 进展并降低心血管事件。"
+  pro: "用于高血压、CKD（尤其伴白蛋白尿）与心衰；需监测血钾与肌酐变化。"
+  actions:
+    - "抑制 RAAS、扩张血管"
+    - "降低肾小球内压、减少蛋白尿"
+    - "降低血压与心血管事件"
+  organs: ["kidney", "heart", "vascular"]
+  stages: [2, 3, "4a"]
+  sources: ["KDIGO-2024-CKD", "中国高血压防治指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "statin"
+  type: "drug"
+  name: "他汀类"
+  abbr: "Statin"
+  members: ["阿托伐他汀", "瑞舒伐他汀"]
+  memberNotes:
+    "阿托伐他汀": "中高强度，经肝代谢"
+    "瑞舒伐他汀": "强效降 LDL-C，水溶性"
+  plain: "降低‘坏胆固醇’的药，能稳定血管里的斑块，减少心梗和中风。"
+  advanced: "抑制 HMG-CoA 还原酶降低 LDL-C，并具稳定斑块、抗炎等多效性，是 ASCVD 防治基石。"
+  pro: "按 ASCVD 风险分层设定 LDL-C 目标；CKM 2 期起多数高危患者适用。"
+  actions:
+    - "抑制 HMG-CoA 还原酶、降低 LDL-C"
+    - "稳定动脉斑块、抗炎"
+    - "降低心梗与中风风险"
+  organs: ["vascular", "heart"]
+  stages: [2, 3, "4a", "4b"]
+  sources: ["中国血脂管理指南-2023"]
+  updatedAt: "2026-11-27"
+
+- id: "weight-management"
+  type: "drug"
+  name: "体重管理（生活方式/药物/手术）"
+  abbr: "Weight management"
+  members: ["饮食控制", "规律运动", "行为干预", "奥利司他"]
+  memberNotes:
+    "饮食控制": "基础，决定长期效果"
+    "规律运动": "增肌减脂、改善心肺"
+    "行为干预": "提高依从性"
+    "奥利司他": "减少脂肪吸收，注意胃肠反应"
+  plain: "减重是‘治土壤’：体重降下来，血压、血糖、血脂、肾脏负担往往一起改善。"
+  advanced: "通过饮食、运动、药物或代谢手术实现并维持体重下降，改善胰岛素抵抗与全身炎症，是多器官获益的源头干预。"
+  pro: "5%–10% 体重下降即可带来临床获益；是 CKM 1–2 期的一线策略。"
+  actions:
+    - "能量负平衡饮食"
+    - "规律运动、增肌减脂"
+    - "行为干预提高依从性"
+    - "必要时药物或代谢手术"
+  organs: ["metabolic", "heart", "kidney", "vascular"]
+  stages: [1, 2, 3]
+  sources: ["AHA-2023-CKM-Advisory", "中国肥胖症诊疗指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "biguanide"
+  type: "drug"
+  name: "双胍类"
+  abbr: "Biguanide"
+  members: ["二甲双胍"]
+  memberNotes:
+    "二甲双胍": "T2DM 一线，低血糖风险低；注意胃肠反应与肾功能"
+  plain: "最常用的降糖老药，主要让肝脏少产糖、身体更听胰岛素的话，单独用很少低血糖。"
+  advanced: "减少肝糖输出、改善外周胰岛素敏感性，是 T2DM 的基础用药；不增加体重，低血糖风险低。"
+  pro: "eGFR 明显下降时需减量或停用；造影检查前后按规范处理。"
+  actions:
+    - "减少肝脏葡萄糖输出"
+    - "改善外周胰岛素敏感性"
+    - "不增加体重、低血糖风险低"
+  organs: ["metabolic"]
+  stages: [1, 2, 3]
+  sources: ["ADA-SOC-2025", "中国2型糖尿病防治指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "agi"
+  type: "drug"
+  name: "α-糖苷酶抑制剂"
+  abbr: "AGI"
+  members: ["阿卡波糖", "伏格列波糖"]
+  memberNotes:
+    "阿卡波糖": "延缓碳水吸收，主要降餐后血糖，易腹胀"
+    "伏格列波糖": "同类，胃肠反应相对轻"
+  plain: "让米饭、面条里的糖吸收得慢一点，专门压餐后血糖高峰。"
+  advanced: "抑制小肠 α-葡萄糖苷酶，延缓复杂碳水化合物的分解吸收，降低餐后血糖波动。"
+  pro: "适合以餐后高血糖为主者；常见腹胀、排气，需随第一口饭服用。"
+  actions:
+    - "延缓小肠碳水吸收"
+    - "降低餐后血糖高峰"
+    - "需随第一口饭服用"
+  organs: ["metabolic"]
+  stages: [1, 2, 3]
+  sources: ["ADA-SOC-2025"]
+  updatedAt: "2026-11-27"
+
+# ── 指标 marker ──────────────────────────────────────────────
+- id: "waist-circumference"
+  type: "marker"
+  name: "腰围"
+  abbr: "WC"
+  plain: "量肚子最粗的一圈，比体重更能反映‘坏脂肪’多不多。"
+  advanced: "反映腹型肥胖与内脏脂肪的简易指标，与胰岛素抵抗和心血管风险强相关。"
+  pro: "中国标准：男 ≥ 90cm、女 ≥ 85cm 提示腹型肥胖。"
+  organs: ["metabolic"]
+  stages: [1]
+  sources: ["中国肥胖症诊疗指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "blood-pressure"
+  type: "marker"
+  name: "血压"
+  abbr: "BP"
+  plain: "血液对血管壁的压力，是心、脑、肾健康的‘总开关’之一。"
+  advanced: "收缩压/舒张压，是高血压诊断与疗效评估的核心指标。"
+  pro: "一般目标 < 130/80 mmHg，CKD 等特殊人群按指南个体化。"
+  organs: ["heart", "kidney", "vascular"]
+  stages: [2, 3]
+  sources: ["中国高血压防治指南-2024"]
+  updatedAt: "2026-11-27"
+
+- id: "hba1c"
+  type: "marker"
+  name: "糖化血红蛋白"
+  abbr: "HbA1c"
+  plain: "反映过去 2–3 个月的平均血糖，比一次空腹血糖更能说明长期控制得好不好。"
+  advanced: "血红蛋白非酶糖基化产物，是糖尿病诊断与长期血糖控制的指标。"
+  pro: "多数成人目标 < 7%，需个体化；CKM 中同时关联微血管与大血管风险。"
+  organs: ["metabolic"]
+  stages: [2, 3]
+  sources: ["ADA-SOC-2025"]
+  updatedAt: "2026-11-27"
+
+- id: "ldl-cholesterol"
+  type: "marker"
+  name: "低密度脂蛋白胆固醇"
+  abbr: "LDL-C"
+  plain: "俗称‘坏胆固醇’，越高越容易在血管里结垢。"
+  advanced: "致动脉粥样硬化的核心脂质，是 ASCVD 一级与二级预防的首要干预靶点。"
+  pro: "目标按风险分层设定，越高危要求越低。"
+  organs: ["vascular"]
+  stages: [2, 3, "4a", "4b"]
+  sources: ["中国血脂管理指南-2023"]
+  updatedAt: "2026-11-27"
+
+- id: "egfr"
+  type: "marker"
+  name: "估算肾小球滤过率"
+  abbr: "eGFR"
+  plain: "反映肾脏‘过滤’能力的一个数，越低说明肾功能越差。"
+  advanced: "由血肌酐等估算的肾小球滤过率，用于 CKD 的 G 分期（G1–G5）。"
+  pro: "eGFR < 60 持续 3 个月提示 CKD；< 15 或透析为肾衰竭。"
+  organs: ["kidney"]
+  stages: [2, 3, "4a", "4b"]
+  sources: ["KDIGO-2024-CKD"]
+  updatedAt: "2026-11-27"
+
+- id: "uacr"
+  type: "marker"
+  name: "尿白蛋白/肌酐比值"
+  abbr: "UACR"
+  plain: "查尿里漏出多少蛋白，是肾脏‘滤网’有没有破的早期信号，比肌酐更早报警。"
+  advanced: "尿白蛋白与肌酐比值，用于 CKD 的 A 分期（A1–A3），是肾损伤与心血管风险的敏感指标。"
+  pro: "A2/A3 提示显著肾损伤；糖尿病患者应每年筛查。"
+  organs: ["kidney"]
+  stages: [2, 3, "4a", "4b"]
+  sources: ["KDIGO-2024-CKD", "KDIGO-2022-Diabetes-CKD"]
+  updatedAt: "2026-11-27"
+
+- id: "nt-probnp"
+  type: "marker"
+  name: "NT-proBNP"
+  abbr: "NT-proBNP"
+  plain: "心脏‘被撑得慌’时会释放的一种物质，血里越高越提示心衰可能。"
+  advanced: "心室壁应力增高时释放的利钠肽前体，用于心衰的诊断、评估与预后判断。"
+  pro: "需结合症状与肾功能解读；肾功能不全时基线可升高。"
+  organs: ["heart"]
+  stages: [3, "4a", "4b"]
+  sources: ["AHA-ACC-HF-2022"]
+  updatedAt: "2026-11-27"
+
+- id: "gout"
+  type: "disease"
+  name: "高尿酸血症 / 痛风"
+  abbr: "HUA / 痛风"
+  plain: "血里尿酸过高，结晶沉积在关节或肾脏，引发剧烈关节红肿疼痛（痛风发作）。它与肥胖、高血压、糖尿病常“结伴”出现，并对肾脏有额外负担。"
+  advanced: "血尿酸升高因嘌呤代谢紊乱或肾脏排泄减少所致；单钠尿酸晶体沉积引发急性关节炎，反复发作可形成结节性痛风及痛风性肾病。"
+  pro: "诊断：男性血尿酸 > 420 μmol/L、女性 > 360 μmol/L；痛风需关节穿刺镜检单钠尿酸晶体或典型临床影像证据。CKD 患者排尿酸能力下降，更易高尿酸血症。"
+  organs: ["metabolic", "kidney"]
+  stages: [2, 3]
+  sources: ["中国高尿酸血症与痛风诊疗指南-2019", "KDIGO-2024-CKD"]
+  updatedAt: "2026-11-27"
+
+- id: "serum-uric-acid"
+  type: "marker"
+  name: "血尿酸"
+  abbr: "UA"
+  plain: "血液中尿酸的浓度，偏高提示嘌呤代谢或排泄出了问题，是高尿酸血症与痛风的关键指标。"
+  advanced: "单钠尿酸饱和度与血尿酸水平正相关，是诊断高尿酸血症与评估痛风治疗目标的主要指标。"
+  pro: "男性目标通常 < 360 μmol/L，有结节/肾结石或反复发作者目标更低（< 300 μmol/L）。"
+  organs: ["metabolic", "kidney"]
+  stages: [2, 3, "4a"]
+  sources: ["中国高尿酸血症与痛风诊疗指南-2019"]
+  updatedAt: "2026-11-27"
+
+- id: "urate-lowering"
+  type: "drug"
+  name: "降尿酸治疗（别嘌醇/非布司他/苯溴马隆）"
+  abbr: "ULT"
+  members: ["别嘌醇", "非布司他", "苯溴马隆"]
+  memberNotes:
+    "别嘌醇": "抑制黄嘌呤核醇酶，一线降尿酸，启动需低剂量、缓慢滴定"
+    "非布司他": "选择性黄嘌呤核醇酶抑制剂，肾功能不全时相对安全"
+    "苯溴马隆": "促肾排尿酸，需注意肝毒性与急性发作风险"
+  plain: "一类让血尿酸降下来的药，分为“抑制生成”和“促排泄”两类，用于防止痛风反复发作并保护肾脏。"
+  advanced: "别嘌醇与非布司他抑制黄嘌呤核醇酶减少尿酸生成；苯溴马隆通过肾小管促进尿酸排泄。长期将血尿酸控制在目标值可溶解尿酸盐晶体，减少急性发作。"
+  pro: "急性发作期不宜突然启动大剂量降尿酸；与 NSAIDs/秋水仙碱联用预防启动期发作。CKD 患者需按肾功能调整剂量。"
+  actions:
+    - "抑制尿酸生成（黄嘌呤核醇酶抑制剂）或促进肾排尿酸"
+    - "降低血尿酸至目标水平"
+    - "减少急性痛风发作，减缓尿酸盐沉积"
+  organs: ["kidney", "metabolic"]
+  stages: [2, 3]
+  sources: ["中国高尿酸血症与痛风诊疗指南-2019"]
+  updatedAt: "2026-11-27"
+

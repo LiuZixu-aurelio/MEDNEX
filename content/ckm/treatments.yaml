@@ -1,0 +1,202 @@
+# 病种治疗细节：非药物管理 + 症状导向用药（对症）
+# 仅用于科普学习，不构成处方建议；具体用药需医生评估（剂量、禁忌、监测）。
+# disease 必须对应 concepts.yaml 中的病种 id。
+
+- disease: heart-failure
+  nonDrug:
+    - "限盐（每日 <5g），每日称重、监测水肿"
+    - "规律有氧运动与心脏康复，量力而行"
+    - "戒烟限酒、控制体重与血压"
+  symptoms:
+    - symptom: "水肿、气短、夜间憋醒"
+      drugs: ["袢利尿剂：呋塞米", "托拉塞米"]
+      note: "缓解淤血症状，不改善长期预后，需监测电解质与肾功能"
+    - symptom: "心率偏快、心悸"
+      drugs: ["β 受体阻滞剂：美托洛尔", "比索洛尔"]
+    - symptom: "血压偏高"
+      drugs: ["ACEI/ARB：依那普利", "缬沙坦", "ARNI：沙库巴曲缬沙坦"]
+
+- disease: ckd
+  nonDrug:
+    - "低盐、优质低蛋白饮食（蛋白量按分期调整）"
+    - "控制血压、避免肾毒性药物（NSAIDs、造影剂）"
+    - "戒烟、控糖、控重，定期查 eGFR 与尿白蛋白"
+  symptoms:
+    - symptom: "蛋白尿"
+      drugs: ["RASi：缬沙坦", "氯沙坦", "依那普利"]
+      note: "降低肾小球内压与白蛋白尿，是护肾基石"
+    - symptom: "水肿"
+      drugs: ["利尿剂：呋塞米"]
+    - symptom: "贫血"
+      drugs: ["铁剂", "促红素（需评估）"]
+    - symptom: "高钾血症"
+      drugs: ["降钾树脂", "必要时胰岛素+葡萄糖（急症）"]
+
+- disease: type-2-diabetes
+  nonDrug:
+    - "医学营养治疗，控制总热量与精制糖"
+    - "每周 ≥150 分钟中等强度运动 + 力量训练"
+    - "减重 5%–10%、戒烟、控压控脂"
+  symptoms:
+    - symptom: "血糖高、多饮多尿"
+      drugs: ["二甲双胍", "必要时联合 SGLT2i/GLP-1 RA"]
+    - symptom: "合并心衰或 CKD"
+      drugs: ["SGLT2i：达格列净", "恩格列净"]
+    - symptom: "肥胖明显"
+      drugs: ["GLP-1 RA：司美格鲁肽", "利拉鲁肽"]
+    - symptom: "餐后血糖偏高"
+      drugs: ["α-糖苷酶抑制剂：阿卡波糖"]
+
+- disease: hypertension
+  nonDrug:
+    - "限盐 <5g/日，DASH 饮食（多蔬果、低脂）"
+    - "规律运动、减重、限酒、戒烟"
+    - "家庭血压监测，记录晨起与睡前血压"
+  symptoms:
+    - symptom: "血压持续偏高"
+      drugs: ["ACEI/ARB：缬沙坦", "CCB：氨氯地平", "噻嗪类：氢氯噻嗪"]
+    - symptom: "合并蛋白尿或 CKD"
+      drugs: ["优先 ACEI/ARB：缬沙坦", "氯沙坦"]
+    - symptom: "合并心衰"
+      drugs: ["ARNI/ACEI/ARB + β 受体阻滞剂 + MRA"]
+    - symptom: "心率偏快"
+      drugs: ["β 受体阻滞剂：美托洛尔", "比索洛尔"]
+
+- disease: obesity
+  nonDrug:
+    - "能量负平衡饮食，增加膳食纤维与蛋白"
+    - "每周 ≥150 分钟运动 + 力量训练"
+    - "行为干预、睡眠管理、筛查 OSA"
+  symptoms:
+    - symptom: "体重超标、代谢异常"
+      drugs: ["生活方式为基础", "必要时 GLP-1 RA：司美格鲁肽"]
+    - symptom: "合并糖尿病"
+      drugs: ["二甲双胍", "SGLT2i", "GLP-1 RA"]
+    - symptom: "合并 OSA"
+      drugs: ["减重", "CPAP 无创通气"]
+
+- disease: ascvd
+  nonDrug:
+    - "戒烟、地中海饮食、规律运动"
+    - "控制血压、血糖、体重"
+  symptoms:
+    - symptom: "LDL-C 偏高"
+      drugs: ["他汀：阿托伐他汀", "瑞舒伐他汀"]
+    - symptom: "心绞痛"
+      drugs: ["β 受体阻滞剂", "硝酸酯：硝酸甘油（舌下）"]
+    - symptom: "血栓高风险"
+      drugs: ["抗血小板：阿司匹林", "氯吡格雷"]
+      note: "需评估出血风险，勿自行服用"
+    - symptom: "血压偏高"
+      drugs: ["ACEI/ARB", "CCB：氨氯地平"]
+
+- disease: atrial-fibrillation
+  nonDrug:
+    - "限酒、减重、治疗 OSA"
+    - "控制血压、评估甲状腺功能"
+  symptoms:
+    - symptom: "心悸、心率快"
+      drugs: ["控制心室率：β 受体阻滞剂", "地尔硫䓬"]
+    - symptom: "血栓风险高"
+      drugs: ["抗凝：华法林", "NOAC：利伐沙班"]
+      note: "需用 CHA₂DS₂-VASc 评分评估，勿自行用药"
+    - symptom: "需要节律控制"
+      drugs: ["抗心律失常药", "导管消融（专科评估）"]
+
+- disease: diabetic-kidney-disease
+  nonDrug:
+    - "控糖、控压、限盐"
+    - "避免肾毒性药物，定期查 eGFR 与尿白蛋白"
+  symptoms:
+    - symptom: "蛋白尿"
+      drugs: ["RASi：缬沙坦", "氯沙坦"]
+    - symptom: "血糖高"
+      drugs: ["SGLT2i：达格列净", "恩格列净", "GLP-1 RA"]
+    - symptom: "水肿"
+      drugs: ["利尿剂：呋塞米"]
+    - symptom: "高钾"
+      drugs: ["降钾措施（饮食/药物）"]
+
+- disease: osa
+  nonDrug:
+    - "减重、侧卧睡姿、避免酒精与镇静剂"
+    - "轻中度可用口腔矫治器"
+  symptoms:
+    - symptom: "打鼾、白天嗜睡"
+      drugs: ["CPAP 无创通气（一线）"]
+    - symptom: "合并肥胖"
+      drugs: ["减重", "GLP-1 RA：司美格鲁肽"]
+    - symptom: "合并高血压"
+      drugs: ["降压治疗 + CPAP"]
+
+- disease: copd
+  nonDrug:
+    - "戒烟（最重要）、肺康复、疫苗接种"
+    - "避免粉尘与空气污染，营养支持"
+  symptoms:
+    - symptom: "气短、喘息"
+      drugs: ["支气管扩张剂：噻托溴铵（LAMA）", "沙美特罗（LABA）"]
+    - symptom: "急性加重"
+      drugs: ["短效支气管扩张剂", "糖皮质激素", "抗生素（按指征）"]
+    - symptom: "慢性低氧"
+      drugs: ["长期氧疗（LTOT）"]
+
+- disease: pulmonary-hypertension
+  nonDrug:
+    - "治疗基础肺病、纠正低氧、必要时氧疗"
+    - "避免剧烈运动；女性注意避孕"
+  symptoms:
+    - symptom: "气短、右心衰水肿"
+      drugs: ["利尿剂：呋塞米"]
+    - symptom: "低氧"
+      drugs: ["氧疗"]
+    - symptom: "特定类型肺高压"
+      drugs: ["靶向药：波生坦", "西地那非（专科）"]
+
+- disease: dyslipidemia
+  nonDrug:
+    - "减少饱和脂肪与反式脂肪，增加运动"
+    - "减重、戒烟、限制酒精"
+  symptoms:
+    - symptom: "LDL-C 偏高"
+      drugs: ["他汀：阿托伐他汀", "瑞舒伐他汀"]
+    - symptom: "甘油三酯偏高"
+      drugs: ["贝特类：非诺贝特", "高纯度鱼油"]
+    - symptom: "他汀不耐受"
+      drugs: ["依折麦布", "PCSK9 抑制剂"]
+
+- disease: prediabetes
+  nonDrug:
+    - "减重 5%–7%，每周 150 分钟运动"
+    - "低 GI 饮食，控制精制糖与含糖饮料"
+  symptoms:
+    - symptom: "血糖偏高"
+      drugs: ["以生活方式为主", "必要时二甲双胍"]
+    - symptom: "合并肥胖"
+      drugs: ["减重", "必要时 GLP-1 RA"]
+
+- disease: metabolic-syndrome
+  nonDrug:
+    - "减重、运动、限盐、戒烟"
+    - "改善睡眠，筛查 OSA"
+  symptoms:
+    - symptom: "血压高"
+      drugs: ["ACEI/ARB", "CCB：氨氯地平"]
+    - symptom: "血糖高"
+      drugs: ["二甲双胍"]
+    - symptom: "血脂异常"
+      drugs: ["他汀：阿托伐他汀"]
+    - symptom: "肥胖"
+      drugs: ["GLP-1 RA：司美格鲁肽"]
+
+- disease: masld
+  nonDrug:
+    - "减重 5%–10%、运动、戒酒"
+    - "控制血糖、血脂、血压"
+  symptoms:
+    - symptom: "肝酶升高"
+      drugs: ["以生活方式为主，控制代谢危险因素"]
+    - symptom: "合并糖尿病"
+      drugs: ["GLP-1 RA", "SGLT2i（部分获益）"]
+    - symptom: "血脂高"
+      drugs: ["他汀（需监测肝功能）"]

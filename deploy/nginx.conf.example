@@ -1,0 +1,25 @@
+# MEDNEX nginx 示例配置
+# 用法：把 out/ 部署到 root 指向的目录，静态导出用 try_files 兼容无扩展名路径。
+server {
+    listen 80;
+    server_name mednex.example.com;
+
+    root /var/www/mednex;
+    index index.html;
+
+    # 静态导出：/map/obesity -> /map/obesity.html
+    location / {
+        try_files $uri $uri.html $uri/ =404;
+    }
+
+    # 带 hash 的静态资源可长缓存
+    location /_next/static/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    error_page 404 /404.html;
+    location = /404.html {
+        internal;
+    }
+}

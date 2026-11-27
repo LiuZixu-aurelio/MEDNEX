@@ -1,0 +1,105 @@
+# 参考指南库
+# id 与 concepts/edges 中 sources / evidence 的标识保持一致，便于详情页解析来源。
+# 字段对齐 src/lib/schema.ts 的 Guideline（scope/summary 为必填，region 为扩展分组字段）。
+# 版本与年份以官方最新发布为准；本项目内容仍在临床审核中。
+# url 为官方来源：国际指南优先指向原文 / DOI，中国指南指向官方学会门户（有正式全文链接时可替换）。
+
+- id: "AHA-2023-CKM-Advisory"
+  name: "AHA 心血管-肾脏-代谢（CKM）健康总统顾问文件"
+  org: "美国心脏协会（AHA）"
+  year: 2023
+  region: "国际"
+  scope: "CKM 分期 0–4b"
+  summary: "提出 CKM 综合征概念与 0–4b 分期框架，是本项目分期的核心来源。"
+  url: "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001191"
+
+- id: "KDIGO-2024-CKD"
+  name: "KDIGO 2024 慢性肾脏病评估与管理指南"
+  org: "KDIGO"
+  year: 2024
+  region: "国际"
+  scope: "CKD 评估与治疗"
+  summary: "CKD 的 eGFR（G）与白蛋白尿（A）分层，以及心肾保护药物推荐。"
+  url: "https://kdigo.org/guidelines/ckd-evaluation-and-management/"
+
+- id: "KDIGO-2022-Diabetes-CKD"
+  name: "KDIGO 2022 糖尿病合并 CKD 管理指南"
+  org: "KDIGO"
+  year: 2022
+  region: "国际"
+  scope: "糖尿病肾病"
+  summary: "RASi、SGLT2i、非甾体 MRA 等联合管理糖尿病肾病。"
+  url: "https://kdigo.org/guidelines/diabetes-ckd/"
+
+- id: "ADA-SOC-2025"
+  name: "ADA 糖尿病诊疗标准（Standards of Care）2025"
+  org: "美国糖尿病协会（ADA）"
+  year: 2025
+  region: "国际"
+  scope: "糖尿病与代谢"
+  summary: "血糖目标、心肾风险分层与降糖药物选择。"
+  url: "https://professional.diabetes.org/standards-of-care"
+
+- id: "AHA-ACC-HF-2022"
+  name: "2022 AHA/ACC/HFSA 心力衰竭管理指南"
+  org: "AHA / ACC / HFSA"
+  year: 2022
+  region: "国际"
+  scope: "心力衰竭"
+  summary: "HFrEF 指南导向药物四联（GDMT）与 HFpEF 治疗策略。"
+  url: "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001063"
+
+- id: "ESC-2023-Diabetes-CVD"
+  name: "ESC 2023 糖尿病与心血管疾病管理指南"
+  org: "欧洲心脏病学会（ESC）"
+  year: 2023
+  region: "国际"
+  scope: "糖尿病合并心血管病"
+  summary: "强调 SGLT2i 与 GLP-1 RA 的心血管获益，延伸阅读。"
+  url: "https://doi.org/10.1093/eurheartj/ehad192"
+
+- id: "中国高血压防治指南-2024"
+  name: "中国高血压防治指南（2024 修订版）"
+  org: "中国高血压联盟等"
+  year: 2024
+  region: "中国"
+  scope: "高血压"
+  summary: "中国人群血压目标、分层与联合用药建议。"
+  url: "http://www.chl.org.cn/"
+
+- id: "中国2型糖尿病防治指南-2024"
+  name: "中国 2 型糖尿病防治指南（2024 版）"
+  org: "中华医学会糖尿病学分会（CDS）"
+  year: 2024
+  region: "中国"
+  scope: "2 型糖尿病"
+  summary: "中国人群血糖管理与心肾并发症防治。"
+  url: "http://www.diabetes.org.cn/"
+
+- id: "中国血脂管理指南-2023"
+  name: "中国血脂管理指南（2023 年）"
+  org: "中国血脂管理指南修订联合专家委员会"
+  year: 2023
+  region: "中国"
+  scope: "血脂异常"
+  summary: "按风险分层的 LDL-C 目标与降脂策略。"
+  url: "http://www.csc.org.cn/"
+
+- id: "中国肥胖症诊疗指南-2024"
+  name: "中国肥胖症诊疗指南（2024 版）"
+  org: "多学科专家组"
+  year: 2024
+  region: "中国"
+  scope: "肥胖"
+  summary: "肥胖的诊断、分级与减重治疗路径。"
+  url: "http://www.cma.org.cn/"
+
+- id: "中国高尿酸血症与痛风诊疗指南-2019"
+  name: "中国高尿酸血症与痛风诊疗指南（2019 年）"
+  org: "中华医学会内分泌学分会"
+  year: 2019
+  region: "中国"
+  scope: "高尿酸血症、痛风"
+  summary: "血尿酸诊断标准、急性痛风治疗与长期降尿酸目标，强调高尿酸血症与高血压、CKD、代谢综合征的关联。"
+  url: "http://www.cse.org.cn/"
+

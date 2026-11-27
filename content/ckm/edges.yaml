@@ -1,0 +1,139 @@
+# CKM 知识图谱 — 边（Edge）
+# from / to 必须引用 concepts.yaml 中已存在的 id；relation 仅限 6 种；
+# strength ∈ {1,2,3}，决定边宽与默认显隐（默认只显示 ≥2）。
+# 所有关系与证据均需临床医生审核后方可上线。
+
+# ── 上游：脂肪 → 胰岛素抵抗 → 多器官 ─────────────────────────
+- { from: "obesity", to: "adipose-dysfunction", relation: "causes", strength: 3, note: "内脏脂肪增多导致脂肪组织功能异常", evidence: "AHA-2023-CKM-Advisory" }
+- { from: "obesity", to: "insulin-resistance", relation: "causes", strength: 3, note: "内脏脂肪与异位脂肪驱动胰岛素抵抗", evidence: "AHA-2023-CKM-Advisory" }
+- { from: "obesity", to: "masld", relation: "causes", strength: 3, note: "肝脏脂肪沉积与肥胖高度相关", evidence: "AHA-2023-CKM-Advisory" }
+- { from: "adipose-dysfunction", to: "chronic-inflammation", relation: "causes", strength: 3, note: "脂肪因子失衡与炎症因子释放", evidence: "AHA-2023-CKM-Advisory" }
+- { from: "adipose-dysfunction", to: "raas-activation", relation: "causes", strength: 2, note: "脂肪组织可局部生成 RAAS 组分", evidence: "AHA-2023-CKM-Advisory" }
+- { from: "insulin-resistance", to: "metabolic-syndrome", relation: "causes", strength: 3, note: "胰岛素抵抗是代谢综合征的核心机制" }
+- { from: "insulin-resistance", to: "hypertension", relation: "causes", strength: 3, note: "高胰岛素促进肾小管钠重吸收并激活交感神经", evidence: "AHA-2023-CKM-Advisory" }
+- { from: "insulin-resistance", to: "dyslipidemia", relation: "causes", strength: 3, note: "肝脂合成增加、脂解增强导致血脂异常" }
+- { from: "insulin-resistance", to: "type-2-diabetes", relation: "causes", strength: 3, note: "β 细胞代偿失败后进展为糖尿病" }
+- { from: "insulin-resistance", to: "prediabetes", relation: "causes", strength: 3, note: "胰岛素敏感性下降先表现为糖尿病前期" }
+- { from: "insulin-resistance", to: "glomerular-hyperfiltration", relation: "causes", strength: 3, note: "高胰岛素与高血糖导致肾小球内压升高" }
+- { from: "insulin-resistance", to: "sympathetic-activation", relation: "causes", strength: 2, note: "高胰岛素血症增强交感张力" }
+- { from: "chronic-inflammation", to: "insulin-resistance", relation: "worsens", strength: 2, note: "炎症因子干扰胰岛素信号" }
+- { from: "chronic-inflammation", to: "ascvd", relation: "worsens", strength: 3, note: "内皮功能障碍与斑块不稳定" }
+- { from: "prediabetes", to: "type-2-diabetes", relation: "worsens", strength: 3, note: "未干预者多进展为糖尿病", evidence: "ADA-SOC-2025" }
+
+# ── 代谢 → 心血管 / 肾脏 ─────────────────────────────────────
+- { from: "type-2-diabetes", to: "diabetic-kidney-disease", relation: "causes", strength: 3, note: "高血糖损伤肾小球滤过屏障", evidence: "KDIGO-2022-Diabetes-CKD" }
+- { from: "type-2-diabetes", to: "ascvd", relation: "causes", strength: 3, note: "加速动脉粥样硬化", evidence: "ADA-SOC-2025" }
+- { from: "type-2-diabetes", to: "heart-failure", relation: "causes", strength: 2, note: "糖尿病心肌病与共病驱动心衰" }
+- { from: "dyslipidemia", to: "ascvd", relation: "causes", strength: 3, note: "LDL-C 等致斑块形成", evidence: "中国血脂管理指南-2023" }
+- { from: "masld", to: "dyslipidemia", relation: "worsens", strength: 2, note: "肝脏脂代谢紊乱加重血脂异常" }
+- { from: "glomerular-hyperfiltration", to: "diabetic-kidney-disease", relation: "causes", strength: 3, note: "长期高滤过导致肾小球硬化" }
+- { from: "diabetic-kidney-disease", to: "ckd", relation: "worsens", strength: 3, note: "持续蛋白尿与 GFR 下降进展为 CKD" }
+
+# ── 心血管 → 肾脏 / 心衰 ─────────────────────────────────────
+- { from: "hypertension", to: "ascvd", relation: "causes", strength: 3, note: "机械应力与内皮损伤促进斑块" }
+- { from: "hypertension", to: "ckd", relation: "causes", strength: 3, note: "肾小动脉硬化导致肾损伤" }
+- { from: "hypertension", to: "heart-failure", relation: "causes", strength: 3, note: "左室肥厚与舒张功能不全" }
+- { from: "hypertension", to: "atrial-fibrillation", relation: "causes", strength: 2, note: "心房结构重构增加房颤风险" }
+- { from: "atrial-fibrillation", to: "heart-failure", relation: "worsens", strength: 2, note: "快速心室率与心房收缩丧失加重心衰" }
+
+# ── 肾脏 → 全身 ──────────────────────────────────────────────
+- { from: "ckd", to: "hypertension", relation: "causes", strength: 3, note: "钠水潴留与 RAAS 激活升高血压" }
+- { from: "ckd", to: "volume-overload", relation: "causes", strength: 3, note: "排钠排水能力下降" }
+- { from: "ckd", to: "vascular-calcification", relation: "causes", strength: 3, note: "钙磷代谢紊乱与 FGF23 升高", evidence: "KDIGO-2024-CKD" }
+- { from: "ckd", to: "heart-failure", relation: "worsens", strength: 3, note: "容量负荷、贫血与尿毒症环境加重心衰" }
+- { from: "ckd", to: "atrial-fibrillation", relation: "worsens", strength: 2, note: "电解质紊乱与结构重构增加房颤" }
+
+# ── 心肾互损 ─────────────────────────────────────────────────
+- { from: "volume-overload", to: "heart-failure", relation: "worsens", strength: 3, note: "前负荷升高加重心衰" }
+- { from: "volume-overload", to: "hypertension", relation: "worsens", strength: 2, note: "容量增多升高血压" }
+- { from: "heart-failure", to: "cardiorenal-syndrome", relation: "causes", strength: 3, note: "低灌注与静脉淤血损伤肾脏", evidence: "AHA-ACC-HF-2022" }
+- { from: "cardiorenal-syndrome", to: "ckd", relation: "worsens", strength: 3, note: "反复肾损伤进展为 CKD" }
+- { from: "cardiorenal-syndrome", to: "heart-failure", relation: "worsens", strength: 3, note: "肾功能恶化反过来加重心衰" }
+- { from: "raas-activation", to: "hypertension", relation: "causes", strength: 3, note: "血管收缩与钠潴留" }
+- { from: "raas-activation", to: "cardiorenal-syndrome", relation: "worsens", strength: 2, note: "促纤维化加重心肾损伤" }
+- { from: "sympathetic-activation", to: "hypertension", relation: "causes", strength: 3, note: "心率与外周阻力升高" }
+- { from: "vascular-calcification", to: "heart-failure", relation: "worsens", strength: 2, note: "动脉僵硬增加心脏后负荷" }
+- { from: "vascular-calcification", to: "ascvd", relation: "worsens", strength: 3, note: "钙化斑块增加缺血事件" }
+
+# ── 药物 → 靶点（treats）─────────────────────────────────────
+- { from: "weight-management", to: "obesity", relation: "treats", strength: 3, note: "减重是肥胖的病因治疗", evidence: "中国肥胖症诊疗指南-2024" }
+- { from: "weight-management", to: "insulin-resistance", relation: "treats", strength: 2, note: "减重改善胰岛素敏感性" }
+- { from: "weight-management", to: "type-2-diabetes", relation: "treats", strength: 2, note: "减重改善血糖控制" }
+- { from: "weight-management", to: "masld", relation: "treats", strength: 2, note: "减重改善肝脂肪沉积" }
+- { from: "sglt2i", to: "heart-failure", relation: "treats", strength: 3, note: "降低心衰住院与心血管死亡", evidence: "AHA-ACC-HF-2022" }
+- { from: "sglt2i", to: "ckd", relation: "treats", strength: 3, note: "延缓 CKD 进展", evidence: "KDIGO-2024-CKD" }
+- { from: "sglt2i", to: "type-2-diabetes", relation: "treats", strength: 2, note: "降糖并带来心肾获益", evidence: "ADA-SOC-2025" }
+- { from: "glp1-ra", to: "type-2-diabetes", relation: "treats", strength: 3, note: "降糖并部分药物有 MACE 获益", evidence: "ADA-SOC-2025" }
+- { from: "glp1-ra", to: "obesity", relation: "treats", strength: 3, note: "显著减重" }
+- { from: "glp1-ra", to: "ascvd", relation: "treats", strength: 2, note: "部分药物降低 MACE" }
+- { from: "glp1-ra", to: "ckd", relation: "treats", strength: 2, note: "部分药物有肾脏结局获益", evidence: "KDIGO-2022-Diabetes-CKD" }
+- { from: "finerenone", to: "ckd", relation: "treats", strength: 3, note: "减少白蛋白尿、延缓进展", evidence: "KDIGO-2022-Diabetes-CKD" }
+- { from: "finerenone", to: "heart-failure", relation: "treats", strength: 2, note: "对部分心衰有获益证据" }
+- { from: "rasi", to: "hypertension", relation: "treats", strength: 3, note: "一线降压药" }
+- { from: "rasi", to: "ckd", relation: "treats", strength: 3, note: "降低肾小球内压与蛋白尿" }
+- { from: "rasi", to: "heart-failure", relation: "treats", strength: 2, note: "GDMT 组成部分（ARNI/ACEI/ARB）" }
+- { from: "statin", to: "dyslipidemia", relation: "treats", strength: 3, note: "降低 LDL-C" }
+- { from: "statin", to: "ascvd", relation: "treats", strength: 3, note: "一级与二级预防基石" }
+
+# ── 指标 → 疾病（marker_of）──────────────────────────────────
+- { from: "waist-circumference", to: "obesity", relation: "marker_of", strength: 3, note: "腹型肥胖的简易指标" }
+- { from: "blood-pressure", to: "hypertension", relation: "marker_of", strength: 3, note: "高血压诊断与评估核心" }
+- { from: "hba1c", to: "type-2-diabetes", relation: "marker_of", strength: 3, note: "长期血糖控制指标" }
+- { from: "ldl-cholesterol", to: "dyslipidemia", relation: "marker_of", strength: 3, note: "致动脉粥样硬化脂质" }
+- { from: "egfr", to: "ckd", relation: "marker_of", strength: 3, note: "CKD 的 G 分期依据" }
+- { from: "uacr", to: "diabetic-kidney-disease", relation: "marker_of", strength: 3, note: "早期肾损伤的敏感信号" }
+- { from: "nt-probnp", to: "heart-failure", relation: "marker_of", strength: 3, note: "心衰诊断与预后指标" }
+
+# ── 补充：疾病—药物覆盖（让每个病都能回答「吃什么药、怎么起效」）──
+- { from: "weight-management", to: "prediabetes", relation: "treats", strength: 2, note: "减重与生活方式干预可延缓、部分逆转糖尿病前期", evidence: "ADA-SOC-2025" }
+- { from: "weight-management", to: "metabolic-syndrome", relation: "treats", strength: 2, note: "减重同时改善腹型肥胖、血压、血糖与血脂各组分" }
+- { from: "weight-management", to: "hypertension", relation: "treats", strength: 2, note: "减重本身即有降压作用，是生活方式基石" }
+- { from: "weight-management", to: "dyslipidemia", relation: "treats", strength: 2, note: "减重与饮食调整降低甘油三酯、改善脂质谱" }
+- { from: "glp1-ra", to: "metabolic-syndrome", relation: "treats", strength: 2, note: "显著减重并改善多项代谢指标" }
+- { from: "sglt2i", to: "diabetic-kidney-disease", relation: "treats", strength: 3, note: "通过改善肾小球血流动力学延缓蛋白尿与肾功能下降", evidence: "KDIGO-2022-Diabetes-CKD" }
+- { from: "rasi", to: "diabetic-kidney-disease", relation: "treats", strength: 3, note: "降低肾小球内压与白蛋白尿，是护肾基石", evidence: "KDIGO-2022-Diabetes-CKD" }
+- { from: "finerenone", to: "diabetic-kidney-disease", relation: "treats", strength: 3, note: "抗炎抗纤维化，减少白蛋白尿并延缓进展", evidence: "KDIGO-2022-Diabetes-CKD" }
+- { from: "glp1-ra", to: "diabetic-kidney-disease", relation: "treats", strength: 2, note: "部分药物可延缓肾脏结局，兼有减重获益" }
+- { from: "sglt2i", to: "ascvd", relation: "treats", strength: 2, note: "对合并 ASCVD 的高危人群有心血管获益" }
+- { from: "glp1-ra", to: "heart-failure", relation: "treats", strength: 1, note: "部分减重药物对肥胖相关 HFpEF 有获益，证据仍在积累" }
+
+# ── 肺 lung（CKLM 扩展维度）────────────────────────────
+- { from: "obesity", to: "osa", relation: "causes", strength: 3, note: "内脏脂肪与上气道脂肪沉积增加 OSA 风险" }
+- { from: "osa", to: "hypoxemia", relation: "causes", strength: 3, note: "反复气道阻塞导致间歇性低氧" }
+- { from: "osa", to: "sympathetic-activation", relation: "causes", strength: 3, note: "低氧与觉醒反复激活交感神经" }
+- { from: "osa", to: "hypertension", relation: "causes", strength: 3, note: "交感激活与 RAAS 参与升高血压" }
+- { from: "osa", to: "atrial-fibrillation", relation: "causes", strength: 2, note: "低氧、炎症与心房牵张增加房颤风险" }
+- { from: "osa", to: "insulin-resistance", relation: "worsens", strength: 2, note: "间歇性低氧加重胰岛素抵抗" }
+- { from: "copd", to: "hypoxemia", relation: "causes", strength: 3, note: "通气/换气障碍导致慢性低氧" }
+- { from: "hypoxemia", to: "sympathetic-activation", relation: "causes", strength: 3, note: "低氧反射性增强交感张力" }
+- { from: "hypoxemia", to: "raas-activation", relation: "worsens", strength: 2, note: "低氧促进 RAAS 激活" }
+- { from: "hypoxemia", to: "chronic-inflammation", relation: "worsens", strength: 2, note: "低氧与氧化应激加重全身炎症" }
+- { from: "hypoxemia", to: "insulin-resistance", relation: "worsens", strength: 2, note: "低氧影响糖代谢与胰岛素敏感性" }
+- { from: "hypoxemia", to: "pulmonary-hypertension", relation: "causes", strength: 3, note: "慢性低氧导致肺血管收缩与重构" }
+- { from: "copd", to: "pulmonary-hypertension", relation: "causes", strength: 3, note: "慢性肺病相关肺高压" }
+- { from: "copd", to: "heart-failure", relation: "worsens", strength: 2, note: "肺心病与共病加重心衰" }
+- { from: "pulmonary-hypertension", to: "heart-failure", relation: "causes", strength: 3, note: "右心负荷增加导致右心衰" }
+- { from: "pulmonary-hypertension", to: "atrial-fibrillation", relation: "worsens", strength: 2, note: "右房扩大增加房颤风险" }
+- { from: "heart-failure", to: "osa", relation: "worsens", strength: 2, note: "心衰可引起中枢性睡眠呼吸暂停" }
+- { from: "weight-management", to: "osa", relation: "treats", strength: 3, note: "减重可显著改善 OSA 严重度" }
+- { from: "glp1-ra", to: "osa", relation: "treats", strength: 2, note: "减重药物有助改善 OSA" }
+- { from: "cpap", to: "osa", relation: "treats", strength: 3, note: "持续气道正压是中重度 OSA 的一线治疗" }
+- { from: "spo2", to: "hypoxemia", relation: "marker_of", strength: 3, note: "血氧饱和度反映低氧程度" }
+
+# ── 降糖药补充 ───────────────────────────────────────────
+- { from: "biguanide", to: "type-2-diabetes", relation: "treats", strength: 3, note: "一线降糖，低血糖风险低，不增加体重", evidence: "ADA-SOC-2025" }
+- { from: "biguanide", to: "prediabetes", relation: "treats", strength: 2, note: "高危人群可延缓进展为糖尿病", evidence: "ADA-SOC-2025" }
+- { from: "biguanide", to: "metabolic-syndrome", relation: "treats", strength: 2, note: "改善胰岛素抵抗", evidence: "ADA-SOC-2025" }
+- { from: "agi", to: "type-2-diabetes", relation: "treats", strength: 2, note: "主要降低餐后血糖", evidence: "ADA-SOC-2025" }
+
+# ── 代谢：高尿酸血症 / 痛风（代谢 + 肾脏共病，非 CKM 分期正式条目，但与心肾代谢互相加重）────
+- { from: "obesity", to: "gout", relation: "causes", strength: 2, note: "肥胖与内脏脂肪升高血尿酸并增加痛风风险", evidence: "中国高尿酸血症与痛风诊疗指南-2019" }
+- { from: "insulin-resistance", to: "gout", relation: "causes", strength: 2, note: "胰岛素抵抗减少肾脏排尿酸，升高血尿酸" }
+- { from: "metabolic-syndrome", to: "gout", relation: "causes", strength: 2, note: "代谢综合征各组分与高尿酸血症常共聚集" }
+- { from: "gout", to: "hypertension", relation: "causes", strength: 2, note: "高尿酸血症通过血管内皮损伤与 RAAS 参与升高血压", evidence: "中国高尿酸血症与痛风诊疗指南-2019" }
+- { from: "gout", to: "ckd", relation: "causes", strength: 2, note: "反复痛风发作与尿酸盐沉积可导致痛风性肾病", evidence: "中国高尿酸血症与痛风诊疗指南-2019" }
+- { from: "gout", to: "ascvd", relation: "causes", strength: 2, note: "高尿酸血症与动脉粥样硬化及心血管事件相关", evidence: "中国高尿酸血症与痛风诊疗指南-2019" }
+- { from: "ckd", to: "gout", relation: "causes", strength: 2, note: "肾功能下降导致尿酸排泄减少，更易高尿酸血症", evidence: "KDIGO-2024-CKD" }
+- { from: "serum-uric-acid", to: "gout", relation: "marker_of", strength: 3, note: "血尿酸是诊断高尿酸血症与评估治疗目标的核心指标", evidence: "中国高尿酸血症与痛风诊疗指南-2019" }
+- { from: "urate-lowering", to: "gout", relation: "treats", strength: 3, note: "将血尿酸控制在目标值，减少急性发作并溶解晶体", evidence: "中国高尿酸血症与痛风诊疗指南-2019" }
+- { from: "urate-lowering", to: "ckd", relation: "treats", strength: 1, note: "长期降尿酸可能减缓肾功能下降，证据仍在积累", evidence: "中国高尿酸血症与痛风诊疗指南-2019" }
